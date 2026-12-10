@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" role="img" aria-labelledby="title desc" width="1340" height="1502" viewBox="0 0 1340 1502">
+<title id="title">中国商标公告监测与异议准备全链路</title>
+<desc id="desc">从按期采集、企业权利比对、分案和期限核验，经过受限模型分析与程序校验，到法务复核、补证、交接签收和归档。右栏逐段对齐执行框架及工具。</desc>
+<defs>
+<marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#546b7c"/></marker>
+<marker id="branch" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#81929c"/></marker>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+</defs>
+<rect x="0" y="0" width="1340" height="1502" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="1034" y="108" width="286" height="1354" rx="12" fill="#f5f8f9" stroke="none" stroke-width="1"/>
+<text x="40" y="51" font-size="32" fill="#193846" font-weight="700" text-anchor="start">中国商标公告监测与异议准备</text>
+<text x="40" y="84" font-size="19" fill="#465f6b" font-weight="400" text-anchor="start">从初步审定公告到异议准备材料签收</text>
+<text x="1055" y="84" font-size="19" fill="#284f60" font-weight="700" text-anchor="start">全链路流程图</text>
+<rect x="40" y="102" width="1260" height="1" rx="0" fill="#cfdbe0" stroke="none" stroke-width="1"/>
+<text x="385" y="134" font-size="16" fill="#4a6775" font-weight="700" text-anchor="start">业务主线</text>
+<text x="1055" y="137" font-size="19" fill="#244a5b" font-weight="700" text-anchor="start">框架、工具与职责</text>
+<path data-from="start" data-to="A1" d="M544 178 V198" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="A1" data-to="A2" d="M544 262 V286" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="A2" data-to="A3" d="M544 350 V380" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="A3" data-to="A4" d="M544 444 V474" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="A4" data-to="B1" d="M544 538 V579" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="B1" data-to="B2_H1" d="M544 643 V684" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="B2_H1" data-to="H2" d="M544 748 V784" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="H2" data-to="H3" d="M544 848 V891" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="H3" data-to="B3" d="M544 955 V1010" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="B3" data-to="B4" d="M544 1074 V1135" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="B4" data-to="B5" d="M544 1199 V1261" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="B5" data-to="end" d="M544 1325 V1393" fill="none" stroke="#546b7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-from="A2" data-to="gap" d="M380 318 H270" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="gap" data-to="A1" d="M150 286 V230 H380" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="rights" data-to="A3" d="M270 412 H380" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="A2" data-to="report" d="M708 318 H771" fill="none" stroke="#81929c" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#branch)"/>
+<path data-from="A3" data-to="sample" d="M708 412 H771" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="sample" data-to="report" d="M882 380 V348" fill="none" stroke="#81929c" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#branch)"/>
+<path data-from="A4" data-to="report" d="M708 506 H1008 V318 H997" fill="none" stroke="#81929c" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#branch)"/>
+<path data-from="B1" data-to="urgent" d="M380 606 H270" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="urgent" data-to="B3" d="M106 643 V1042 H380" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="H2" data-to="tools" d="M708 803 H771" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="tools" data-to="H2" d="M771 835 H708" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="tools" data-to="fallback" d="M882 852 V891" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="H2" data-to="fallback" d="M688 848 V864 H743 V907 H771" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="H3" data-to="fallback" d="M708 936 H771" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="H3" data-to="H2" d="M380 922 H326 V825 H380" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="fallback" data-to="B3" d="M882 966 V1042 H708" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="B4" data-to="B2_H1" d="M708 1153 H1008 V716 H708" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="B4" data-to="supplement" d="M380 1167 H270" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="supplement" data-to="B1" d="M70 1167 H40 V558 H466 V579" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="B4" data-to="close" d="M708 1182 H882 V1261" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="close" data-to="end" d="M882 1325 V1416 H708" fill="none" stroke="#81929c" stroke-width="1.35" marker-end="url(#branch)"/>
+<path data-from="supplement" data-to="reminders" d="M170 1208 V1253" fill="none" stroke="#81929c" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#branch)"/>
+<path data-from="B5" data-to="reminders" d="M380 1293 H287" fill="none" stroke="#81929c" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#branch)"/>
+<rect x="380" y="147" width="328" height="31" rx="15" fill="#284f60" stroke="none" stroke-width="1"/>
+<text x="544" y="168" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">公告发布或人工补采</text>
+<g id="A1">
+<rect x="380" y="198" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="223" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">A1</text>
+<text x="471" y="224" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">归档公告原件</text>
+<text x="396" y="248" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">记录期号、来源、取得时间和原件指纹</text>
+</g>
+<g id="A2">
+<rect x="380" y="286" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="311" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">A2</text>
+<text x="471" y="312" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">核对期次并解析公告</text>
+<text x="396" y="336" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">逐期对账，发布已核实的公告记录</text>
+</g>
+<g id="A3">
+<rect x="380" y="380" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="405" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">A3</text>
+<text x="471" y="406" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">检索可能冲突的权利</text>
+<text x="396" y="430" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">比对标识以及双方的商品或服务项目</text>
+</g>
+<g id="A4">
+<rect x="380" y="474" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="499" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">A4</text>
+<text x="471" y="500" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">合并线索并分派案件</text>
+<text x="396" y="524" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">每个企业对同一公告建立一个案卷</text>
+</g>
+<g id="B1">
+<rect x="380" y="579" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="604" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">B1</text>
+<text x="471" y="605" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">核对主体与期限</text>
+<text x="396" y="629" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">建待办，记录法定截止日和内部决策日</text>
+</g>
+<g id="B2_H1">
+<rect x="380" y="684" width="328" height="64" rx="9" fill="#f4f0fa" stroke="#b5a0c8" stroke-width="1"/>
+<text x="396" y="709" font-size="13" fill="#654582" font-weight="700" text-anchor="start">B2 · H1</text>
+<text x="471" y="710" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">限定证据范围</text>
+<text x="396" y="734" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">固定本案材料、权利快照和调用预算</text>
+</g>
+<g id="H2">
+<rect x="380" y="784" width="328" height="64" rx="9" fill="#f4f0fa" stroke="#b5a0c8" stroke-width="1"/>
+<text x="396" y="809" font-size="13" fill="#654582" font-weight="700" text-anchor="start">H2</text>
+<text x="471" y="810" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">逐项比较证据</text>
+<text x="396" y="834" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">列出支持理由、不利因素和待核事实</text>
+</g>
+<g id="H3">
+<rect x="380" y="891" width="328" height="64" rx="9" fill="#f4f0fa" stroke="#b5a0c8" stroke-width="1"/>
+<text x="396" y="916" font-size="13" fill="#654582" font-weight="700" text-anchor="start">H3</text>
+<text x="471" y="917" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">校验模型结果</text>
+<text x="396" y="941" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">核对字段、原文位置、引用及调用预算</text>
+</g>
+<g id="B3">
+<rect x="380" y="1010" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="1035" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">B3</text>
+<text x="471" y="1036" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">组装法务复核卡</text>
+<text x="396" y="1060" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">汇总期限、事实、分析意见和证据缺口</text>
+</g>
+<g id="B4">
+<rect x="380" y="1135" width="328" height="64" rx="9" fill="#eaf5ee" stroke="#8ab79b" stroke-width="1"/>
+<text x="396" y="1160" font-size="13" fill="#285f43" font-weight="700" text-anchor="start">B4</text>
+<text x="471" y="1161" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">法务复核并决定</text>
+<text x="396" y="1185" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">经办人记录理由，选择推进、补证或关闭</text>
+</g>
+<g id="B5">
+<rect x="380" y="1261" width="328" height="64" rx="9" fill="#edf5f8" stroke="#92b1bf" stroke-width="1"/>
+<text x="396" y="1286" font-size="13" fill="#1a5468" font-weight="700" text-anchor="start">B5</text>
+<text x="471" y="1287" font-size="18" fill="#152f3d" font-weight="700" text-anchor="start">生成交接包并跟踪签收</text>
+<text x="396" y="1311" font-size="14" fill="#465b65" font-weight="400" text-anchor="start">移交理由提纲、对照表、证据目录与待办</text>
+</g>
+<rect x="380" y="1393" width="328" height="46" rx="23" fill="#284f60" stroke="none" stroke-width="1"/>
+<text x="544" y="1422" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">记录责任人、决定与版本后归档</text>
+<g id="gap">
+<rect x="70" y="286" width="200" height="64" rx="8" fill="#fff8ec" stroke="#dfbd83" stroke-width="1"/>
+<text x="83" y="309" font-size="16" fill="#77511a" font-weight="700" text-anchor="start">缺期、缺页或解析失败</text>
+<text x="83" y="330" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">运维补采或修复解析后重跑</text>
+</g>
+<g id="rights">
+<rect x="70" y="380" width="200" height="64" rx="8" fill="#f7f9fa" stroke="#c4d0d5" stroke-width="1"/>
+<text x="83" y="403" font-size="16" fill="#354e5e" font-weight="700" text-anchor="start">企业权利快照</text>
+<text x="83" y="424" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">品牌清单、核定项目与监测策略</text>
+</g>
+<g id="report">
+<rect x="771" y="285" width="226" height="63" rx="8" fill="#f7f9fa" stroke="#c4d0d5" stroke-width="1"/>
+<text x="784" y="308" font-size="16" fill="#354e5e" font-weight="700" text-anchor="start">本期覆盖与筛查报告</text>
+<text x="784" y="329" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">汇总应到、实到、命中与待处理</text>
+</g>
+<g id="sample">
+<rect x="771" y="380" width="226" height="64" rx="8" fill="#f7f9fa" stroke="#c4d0d5" stroke-width="1"/>
+<text x="784" y="403" font-size="16" fill="#354e5e" font-weight="700" text-anchor="start">未命中记录留档</text>
+<text x="784" y="424" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">保留检索原因，供分层抽检</text>
+</g>
+<g id="urgent">
+<rect x="70" y="579" width="200" height="64" rx="8" fill="#fff8ec" stroke="#dfbd83" stroke-width="1"/>
+<text x="83" y="602" font-size="16" fill="#77511a" font-weight="700" text-anchor="start">立即通知负责人</text>
+<text x="83" y="623" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">先交原件，供法务核期或处置</text>
+</g>
+<g id="tools">
+<rect x="771" y="784" width="226" height="68" rx="8" fill="#f7f9fa" stroke="#c4d0d5" stroke-width="1"/>
+<text x="784" y="807" font-size="16" fill="#354e5e" font-weight="700" text-anchor="start">按需读取本案原文</text>
+<text x="784" y="828" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">校验权限，返回授权片段</text>
+</g>
+<g id="fallback">
+<rect x="771" y="891" width="226" height="75" rx="8" fill="#fff8ec" stroke="#dfbd83" stroke-width="1"/>
+<text x="784" y="914" font-size="16" fill="#77511a" font-weight="700" text-anchor="start">生成简版复核材料</text>
+<text x="784" y="935" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">超时、越权、超限或校验失败</text>
+<text x="784" y="953" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">携原件、缺口和失败原因转人</text>
+</g>
+<g id="supplement">
+<rect x="70" y="1135" width="200" height="73" rx="8" fill="#f0f8f2" stroke="#a3c2ab" stroke-width="1"/>
+<text x="83" y="1158" font-size="16" fill="#315c40" font-weight="700" text-anchor="start">请求补证</text>
+<text x="83" y="1179" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">指定材料负责人和回访日</text>
+<text x="83" y="1197" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">到件或回访时重新核验</text>
+</g>
+<g id="close">
+<rect x="771" y="1261" width="226" height="64" rx="8" fill="#f0f8f2" stroke="#a3c2ab" stroke-width="1"/>
+<text x="784" y="1284" font-size="16" fill="#315c40" font-weight="700" text-anchor="start">关闭或确认逾期</text>
+<text x="784" y="1305" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">法务核实并记录处置理由</text>
+</g>
+<g id="reminders">
+<rect x="70" y="1253" width="217" height="109" rx="8" fill="#fff8ec" stroke="#dfbd83" stroke-width="1"/>
+<text x="83" y="1276" font-size="16" fill="#77511a" font-weight="700" text-anchor="start">独立督办未结任务</text>
+<text x="83" y="1297" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">Python 定时任务 + PostgreSQL</text>
+<text x="83" y="1315" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">扫描待复核、待补证、待签收</text>
+<text x="83" y="1333" font-size="13" fill="#4b606c" font-weight="400" text-anchor="start">临期提醒，逾内部时限则升级</text>
+</g>
+<text x="573" y="371" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">已核实</text>
+<text x="569" y="466" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">命中</text>
+<text x="607" y="565" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">每案独立运行</text>
+<text x="572" y="672" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">常规</text>
+<text x="573" y="985" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">通过</text>
+<text x="599" y="1236" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">启动准备</text>
+<text x="584" y="1362" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">已签收</text>
+<text x="313" y="309" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">缺件</text>
+<text x="269" y="222" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">补采</text>
+<text x="739" y="402" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">无候选</text>
+<text x="946" y="498" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">分案计数</text>
+<text x="321" y="595" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">临期或存疑</text>
+<text x="173" y="1034" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">紧急复核</text>
+<text x="740" y="794" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">取证</text>
+<text x="738" y="828" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">返回</text>
+<text x="268" y="875" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">有预算可纠错</text>
+<text x="931" y="875" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">拒绝或超限</text>
+<text x="717" y="859" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">模型超时</text>
+<text x="739" y="928" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">失败</text>
+<text x="925" y="1145" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">补充比较</text>
+<text x="308" y="1158" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">缺材料</text>
+<text x="302" y="551" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">补证后重核</text>
+<text x="329" y="1285" font-size="13" fill="#4f6371" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">未签收</text>
+<g id="tech-A1 · A2" aria-label="技术标注">
+<rect x="1055" y="198" width="3" height="18" rx="1" fill="#28617a" stroke="none" stroke-width="1"/>
+<text x="1068" y="212" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">A1 · A2</text>
+<text x="1068" y="236" font-size="17" fill="#28617a" font-weight="700" text-anchor="start">Python · 批处理</text>
+<text x="1068" y="258" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">解析公告并对账</text>
+<text x="1068" y="277" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">原件存入文件或对象存储</text>
+</g>
+<g id="tech-A3 · A4" aria-label="技术标注">
+<rect x="1055" y="382" width="3" height="18" rx="1" fill="#28617a" stroke="none" stroke-width="1"/>
+<text x="1068" y="396" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">A3 · A4</text>
+<text x="1068" y="420" font-size="17" fill="#28617a" font-weight="700" text-anchor="start">Python + PostgreSQL</text>
+<text x="1068" y="442" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">多路检索、候选合并</text>
+<text x="1068" y="461" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">持久化案卷、分派任务和覆盖报告</text>
+</g>
+<g id="tech-B1–B5 · 单案编排" aria-label="技术标注">
+<rect x="1055" y="561" width="3" height="18" rx="1" fill="#28617a" stroke="none" stroke-width="1"/>
+<text x="1068" y="575" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B1–B5 · 单案编排</text>
+<text x="1068" y="599" font-size="17" fill="#28617a" font-weight="700" text-anchor="start">LangGraph · Graph API</text>
+<text x="1068" y="621" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">图控制分支，PostgreSQL 存检查点</text>
+<text x="1068" y="640" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">B1 用 Python 规则和日历核期</text>
+</g>
+<g id="tech-B2 / H1 · Agent 边界" aria-label="技术标注">
+<rect x="1055" y="671" width="3" height="18" rx="1" fill="#70508b" stroke="none" stroke-width="1"/>
+<text x="1068" y="685" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B2 / H1 · Agent 边界</text>
+<text x="1068" y="709" font-size="17" fill="#70508b" font-weight="700" text-anchor="start">Python harness</text>
+<text x="1068" y="731" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">限定可用工具、材料、时长与次数</text>
+</g>
+<g id="tech-B2 / H2 · 证据比较" aria-label="技术标注">
+<rect x="1055" y="779" width="3" height="18" rx="1" fill="#70508b" stroke="none" stroke-width="1"/>
+<text x="1068" y="793" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B2 / H2 · 证据比较</text>
+<text x="1068" y="817" font-size="17" fill="#70508b" font-weight="700" text-anchor="start">模型供应商 SDK</text>
+<text x="1068" y="839" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">模型选择只读工具并返回结构化结果</text>
+<text x="1068" y="858" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">Python 执行授权检查和预算控制</text>
+</g>
+<g id="tech-B2 / H3 · 输出校验" aria-label="技术标注">
+<rect x="1055" y="885" width="3" height="18" rx="1" fill="#70508b" stroke="none" stroke-width="1"/>
+<text x="1068" y="899" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B2 / H3 · 输出校验</text>
+<text x="1068" y="923" font-size="17" fill="#70508b" font-weight="700" text-anchor="start">Pydantic + Python</text>
+<text x="1068" y="945" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">Pydantic 校验结构和字段类型</text>
+<text x="1068" y="964" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">业务代码校验证据引用与原文</text>
+</g>
+<g id="tech-B3 · 生成复核卡" aria-label="技术标注">
+<rect x="1055" y="1002" width="3" height="18" rx="1" fill="#28617a" stroke="none" stroke-width="1"/>
+<text x="1068" y="1016" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B3 · 生成复核卡</text>
+<text x="1068" y="1040" font-size="17" fill="#28617a" font-weight="700" text-anchor="start">Python 模板</text>
+<text x="1068" y="1062" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">将法定期限、事实与分析分别呈现</text>
+</g>
+<g id="tech-B4 · 人工复核" aria-label="技术标注">
+<rect x="1055" y="1130" width="3" height="18" rx="1" fill="#316748" stroke="none" stroke-width="1"/>
+<text x="1068" y="1144" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B4 · 人工复核</text>
+<text x="1068" y="1168" font-size="17" fill="#316748" font-weight="700" text-anchor="start">LangGraph + PostgreSQL</text>
+<text x="1068" y="1190" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">interrupt 暂停，法务提交决定后恢复</text>
+<text x="1068" y="1209" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">保存处置人、案卷版本和理由</text>
+</g>
+<g id="tech-B5 · 交接与归档" aria-label="技术标注">
+<rect x="1055" y="1254" width="3" height="18" rx="1" fill="#28617a" stroke="none" stroke-width="1"/>
+<text x="1068" y="1268" font-size="13" fill="#586b76" font-weight="700" text-anchor="start">B5 · 交接与归档</text>
+<text x="1068" y="1292" font-size="17" fill="#28617a" font-weight="700" text-anchor="start">Python + PostgreSQL</text>
+<text x="1068" y="1314" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">按审定材料生成交接包</text>
+<text x="1068" y="1333" font-size="14" fill="#4e626e" font-weight="400" text-anchor="start">签收、关闭和重开均保存记录</text>
+</g>
+<text x="40" y="1477" font-size="14" fill="#526975" font-weight="400" text-anchor="start">实线表示处理方向，虚线表示计数或待办记录。</text>
+</svg>

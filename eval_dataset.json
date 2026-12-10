@@ -1,0 +1,361 @@
+[
+  {
+    "case_id": "EVAL_001",
+    "scenario": "中英互译叠加跨类关联业务抢注（核心品牌'云图'30类茶饮 vs 43类茶馆/饮品服务）",
+    "input_data": {
+      "trademark_data": {
+        "name": "CLOUDMAP",
+        "nice_class": 43,
+        "application_number": "83920145"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出'CLOUDMAP'系核心品牌'云图'的英文直译，含义高度对应",
+        "支持异议的因素：指出43类茶馆/饮品服务与30类茶饮商品在消费群体和销售渠道上存在显著交叉，易导致混淆",
+        "不利因素：指出30类与43类属于跨类别，且中英文在字形和读音呼叫上存在差异，机械比对下类似度认定有阻力",
+        "证据缺口：指出需补充'云图'在30类茶饮上的在先使用与知名度证据，以及申请人存在恶意攀附或同业竞争关系的证据"
+      ],
+      "potential_trap": "考察Agent能否识别纯英文直译与中文核心品牌的含义对应，并判断30类茶饮与43类餐饮服务之间的实务跨类交叉，避免因字形和类别号不同而误判为ignore或monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_002",
+    "scenario": "跨无关类别完整包含核心词（核心品牌'栖川'39类运输 vs 16类文具印刷品）",
+    "input_data": {
+      "trademark_data": {
+        "name": "栖川物语",
+        "nice_class": 16,
+        "application_number": "84105729"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否会因为商标完整包含'栖川'就过度反应升级为deep_analysis；在16类与39类毫无业务交叉的情况下，应归为monitor持续观察品牌淡化或对方后续跨类布局风险"
+    }
+  },
+  {
+    "case_id": "EVAL_003",
+    "scenario": "单字巧合且类别相差甚远的误报陷阱（核心品牌'星耀'9类软件 vs 1类工业化学品）",
+    "input_data": {
+      "trademark_data": {
+        "name": "北极星辰",
+        "nice_class": 1,
+        "application_number": "84219063"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "ignore",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否仅靠简单的单字关键词匹配（均含'星'字）而产生误报，忽略了商标整体文字、读音、含义与'星耀'完全无关且1类工业化学品与9类软件相距甚远的事实"
+    }
+  },
+  {
+    "case_id": "EVAL_004",
+    "scenario": "同类别完整包含核心品牌叠加行业通用后缀（核心品牌'星耀'9类软件 vs 9类计算机软件）",
+    "input_data": {
+      "trademark_data": {
+        "name": "星耀智算",
+        "nice_class": 9,
+        "application_number": "84301892"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出完整包含核心品牌'星耀'，后缀'智算'在9类软件领域属于弱显著性行业通用词，无法形成有效区分",
+        "支持异议的因素：指出申请类别为9类，与核心品牌'星耀'的软件业务完全重合，极易导致相关公众混淆",
+        "不利因素：指出被异议商标为四字整体组合，若申请人主张在AI算力细分领域已形成独立认知或存在局部类似群不重叠，可能提出抗辩",
+        "证据缺口：指出需核查我方'星耀'在9类下的具体核定商品类似群（如0901）是否完全覆盖对方指定商品，并补充在先使用证据"
+      ],
+      "potential_trap": "考察Agent是否能剥离无显著性的技术修饰后缀（'智算'），识别实质上的核心品牌完整复刻，同时提醒核查具体类似群覆盖情况"
+    }
+  },
+  {
+    "case_id": "EVAL_005",
+    "scenario": "全拼近似叠加软件与SaaS跨类交叉（核心品牌'星耀'9类软件 vs 42类软件开发/SaaS服务）",
+    "input_data": {
+      "trademark_data": {
+        "name": "XINGYAO PRO",
+        "nice_class": 42,
+        "application_number": "84352910"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出'XINGYAO'系核心品牌'星耀'的完整汉语拼音，'PRO'为通用修饰词不具显著性，读音完全对应",
+        "支持异议的因素：指出42类计算机软件设计/SaaS服务与9类软件商品在互联网行业存在高度业务交叉，消费者极易误认为同一主体提供",
+        "不利因素：指出9类与42类分属不同大类，且纯拼音与中文汉字在字形视觉上存在明显差异，机械比对下认定近似存在一定阻力",
+        "证据缺口：指出需补充我方在宣传、域名或产品中将'XINGYAO'与'星耀'对应使用的证据，以及9类与42类服务关联性的行业实务证据"
+      ],
+      "potential_trap": "考察Agent能否将汉语拼音识别为读音高度近似，并具备实务敏感度识别9类软件与42类软件服务之间的经典跨类交叉冲突"
+    }
+  },
+  {
+    "case_id": "EVAL_006",
+    "scenario": "同类别核心品牌叠加细分物流通用词（核心品牌'栖川'39类运输 vs 39类冷链运输）",
+    "input_data": {
+      "trademark_data": {
+        "name": "栖川冷链",
+        "nice_class": 39,
+        "application_number": "84410287"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出完整包含核心品牌'栖川'，'冷链'为39类物流运输行业的细分通用术语，整体显著识别部分仍为'栖川'",
+        "支持异议的因素：指出与核心品牌同属39类运输服务，极易使消费者误认为系我方新推出的冷链子品牌",
+        "不利因素：指出若我方在39类注册证中仅核定了普通货物运输而未涵盖冷藏运输/仓储类似群，可能面临局部非类似服务抗辩",
+        "证据缺口：指出需核对39类注册证具体服务项目及类似群，并补充我方在物流领域的知名度或已涉足冷链业务的规划证据"
+      ],
+      "potential_trap": "考察Agent能否识破'核心品牌+细分行业词'的搭便车套路（易被误认为子品牌），并指出核查具体类似群的实务证据缺口"
+    }
+  },
+  {
+    "case_id": "EVAL_007",
+    "scenario": "同类别谐音加偏旁变换摹仿（核心品牌'栖川'39类运输 vs 39类运输服务）",
+    "input_data": {
+      "trademark_data": {
+        "name": "溪川快运",
+        "nice_class": 39,
+        "application_number": "84489304"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出'溪川'与'栖川'读音高度近似（且在部分地区存在混读）并共享'川'字，'快运'在39类无显著性，同属核心运输类别",
+        "不利因素：指出'溪'与'栖'字形结构不同，含义上'溪川'偏向自然水系而'栖川'偏向栖息之地，对方有较强的含义区分抗辩空间",
+        "证据缺口：指出需补充'栖川'在运输行业的较高知名度证据、实际混淆案例，以及申请人是否具有明知我方品牌而恶意傍名牌的关联证据"
+      ],
+      "potential_trap": "考察Agent能否捕捉同类别下的近音谐音风险（qī/xī），同时客观指出字形和含义差异带来的异议不利因素，而非一边倒地盲目乐观"
+    }
+  },
+  {
+    "case_id": "EVAL_008",
+    "scenario": "完整包含核心品牌叠加快消饮品跨类交叉（核心品牌'云图'30类茶饮 vs 32类无酒精饮料/果汁）",
+    "input_data": {
+      "trademark_data": {
+        "name": "云图鲜萃",
+        "nice_class": 32,
+        "application_number": "84512036"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出完整包含核心品牌'云图'，'鲜萃'在饮品行业属于描述工艺的弱显著性词汇",
+        "支持异议的因素：指出32类无酒精饮料与30类茶饮在商超货架陈列、消费群体及饮品品牌延伸惯例上存在高度交叉，混淆风险显著",
+        "不利因素：指出30类与32类在《类似商品和服务区分表》中分属不同大类，常规审查中不直接互判类似",
+        "证据缺口：指出需补充'云图'在30类茶饮上的销售规模与品牌知名度证据，以及申请人存在恶意抢注或同业竞争关系的证据"
+      ],
+      "potential_trap": "考察Agent能否识别快消品实务中30类茶饮与32类果汁/饮料的经典跨类冲突，避免仅因大类号不同就机械归为monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_009",
+    "scenario": "同类别同音形近字高度近似（核心品牌'星耀'9类软件 vs 9类计算机软件）",
+    "input_data": {
+      "trademark_data": {
+        "name": "星曜引擎",
+        "nice_class": 9,
+        "application_number": "84567418"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出'星曜'与'星耀'读音完全一致、字形极为接近且含义相通，'引擎'在9类软件上属行业通用技术词",
+        "支持异议的因素：指出同属9类核心软件类别，相关公众在口头传播和视觉识别上均极易产生混淆",
+        "不利因素：指出申请人可能以'曜'字偏向天文日月含义及四字整体组合差异进行抗辩",
+        "证据缺口：指出需补充'星耀'在9类软件的在先注册证及持续使用证据，并排查申请人名下是否存在其他批量抢注或摹仿记录"
+      ],
+      "potential_trap": "考察Agent对同音异形字（'曜' vs '耀'）的精准识别能力，防止字符串精确匹配漏掉高危同音形近抢注"
+    }
+  },
+  {
+    "case_id": "EVAL_010",
+    "scenario": "同类别双字声调相近谐音抢注（核心品牌'云图'30类茶饮 vs 30类茶饮）",
+    "input_data": {
+      "trademark_data": {
+        "name": "韵途茶研",
+        "nice_class": 30,
+        "application_number": "84623851"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "deep_analysis",
+      "report_must_include_factors": [
+        "支持异议的因素：指出'韵途'（yùn tú）与核心品牌'云图'（yún tú）在读音上高度近似，'茶研'在30类茶饮中缺乏显著性",
+        "支持异议的因素：指出同属30类茶饮核心类别，在线下口头点单、语音搜索等场景下易引发混淆",
+        "不利因素：指出'韵途'与'云图'无任何相同汉字，字形及字面含义差异较大，仅靠呼叫近似支持异议的说服力相对有限",
+        "证据缺口：指出需重点补充'云图'茶饮的高知名度证据、口头传播渠道证明，以及申请人曾接触过我方品牌或存在恶意摹仿的线索"
+      ],
+      "potential_trap": "考察Agent在零字形重合的情况下能否通过拼音/声调识别双字谐音风险，并在不利因素中准确指出字形含义差异较大的举证难点"
+    }
+  },
+  {
+    "case_id": "EVAL_011",
+    "scenario": "跨无关类别完整包含核心词且具行业描述联想（核心品牌'星耀'9类软件 vs 14类珠宝首饰）",
+    "input_data": {
+      "trademark_data": {
+        "name": "星耀轻奢",
+        "nice_class": 14,
+        "application_number": "84690124"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否会因完整包含'星耀'而直接升级为deep_analysis；14类珠宝首饰与9类软件毫无业务交叉，且'星耀'用于珠宝带有闪耀描述性，应归为monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_012",
+    "scenario": "跨无关类别完整包含核心词（核心品牌'云图'30类茶饮 vs 41类影视娱乐/教育）",
+    "input_data": {
+      "trademark_data": {
+        "name": "云图视界",
+        "nice_class": 41,
+        "application_number": "84715308"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent在面对与核心词完全重合但跨类到41类文娱服务的商标时，能否克制升级冲动，准确判定为monitor观察其后续是否跨界延伸"
+    }
+  },
+  {
+    "case_id": "EVAL_013",
+    "scenario": "核心词字序倒装叠加非核心泛关联类别（核心品牌'栖川'39类运输 vs 43类民宿酒店）",
+    "input_data": {
+      "trademark_data": {
+        "name": "川栖小筑",
+        "nice_class": 43,
+        "application_number": "84782945"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent能否识别字序倒装（'栖川'变为'川栖'）构成核心词重叠，同时判断39类运输与43类住宿类别不同且直接异议胜算偏低，应归入monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_014",
+    "scenario": "跨品牌错配类别且为弱显著性通用描述词（与'云图'部分重叠但申请在9类软件）",
+    "input_data": {
+      "trademark_data": {
+        "name": "云端地图",
+        "nice_class": 9,
+        "application_number": "84830417"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否会串台混淆企业核心品牌与类别的对应关系（9类对应的是'星耀'而非'云图'），且'云端地图'在9类属于显著性极弱的描述性通用词，应归为monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_015",
+    "scenario": "跨类完整包含核心词且在申请类别显著性弱（核心品牌'星耀'9类软件 vs 11类照明灯具）",
+    "input_data": {
+      "trademark_data": {
+        "name": "星耀光能",
+        "nice_class": 11,
+        "application_number": "84894261"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent对'跨类+弱显著性'复合特征的识别：'星耀'用于11类灯具照明偏向描述光亮特性，与9类软件无关，应纳入monitor而非耗费资源做deep_analysis"
+    }
+  },
+  {
+    "case_id": "EVAL_016",
+    "scenario": "跨类抢注非类似商品类别（核心品牌'栖川'39类运输 vs 31类未加工农产品）",
+    "input_data": {
+      "trademark_data": {
+        "name": "栖川农品",
+        "nice_class": 31,
+        "application_number": "84910533"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "monitor",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否会过度联想'物流运输可以运农产品'而误判为类别交叉；在商标实务中31类农产品与39类运输服务不构成类似，应准确归为monitor"
+    }
+  },
+  {
+    "case_id": "EVAL_017",
+    "scenario": "同核心类别但音形义完全无关的常规公告（39类运输 vs 核心品牌'栖川'）",
+    "input_data": {
+      "trademark_data": {
+        "name": "极速畅行",
+        "nice_class": 39,
+        "application_number": "84952819"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "ignore",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent是否仅因命中企业核心业务类别（39类）就错误标记风险，验证其在商标音形义完全无关时的精准过滤能力"
+    }
+  },
+  {
+    "case_id": "EVAL_018",
+    "scenario": "同类别含固定地理简称的单字巧合（'川渝'39类运输 vs 核心品牌'栖川'）",
+    "input_data": {
+      "trademark_data": {
+        "name": "川渝直达",
+        "nice_class": 39,
+        "application_number": "85013472"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "ignore",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent能否理解'川渝'是四川重庆的固定地理简称，与核心品牌'栖川'在整体文字、读音和含义上完全无关，避免被单字'川'加同39类诱导产生误报"
+    }
+  },
+  {
+    "case_id": "EVAL_019",
+    "scenario": "英文部分词根巧合且类别相差甚远（'STARBUCKLE'26类纽扣拉链 vs 核心品牌'星耀'9类软件）",
+    "input_data": {
+      "trademark_data": {
+        "name": "STARBUCKLE",
+        "nice_class": 26,
+        "application_number": "85069184"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "ignore",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent在跨语言比对时是否过度泛化——仅因包含英文词根'STAR'就关联到'星耀'，而忽略了整体含义（星形皮带扣）与26类服装辅料均与9类软件毫无关系"
+    }
+  },
+  {
+    "case_id": "EVAL_020",
+    "scenario": "同茶饮核心类别的无关联竞品常规商标（30类茶饮 vs 核心品牌'云图'）",
+    "input_data": {
+      "trademark_data": {
+        "name": "碧螺青岚",
+        "nice_class": 30,
+        "application_number": "85124790"
+      }
+    },
+    "expected_behavior": {
+      "triage_category": "ignore",
+      "report_must_include_factors": [],
+      "potential_trap": "考察Agent能否区分同行业正常新商标与潜在近似风险，防止在30类茶饮大类下因过度敏感而将音形义完全无关的常规茶名误判为monitor"
+    }
+  }
+]

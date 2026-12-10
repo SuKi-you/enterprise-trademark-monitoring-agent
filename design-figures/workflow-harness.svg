@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1390" viewBox="0 0 1320 1390" role="img" lang="zh-CN" aria-labelledby="title description">
+  <title id="title">商标公告监测与异议准备：人工审批与案件交付工作流</title>
+  <desc id="description">公告入库后并行筛选分类和核算期限。低置信度由法务快审分流。第4步以普通节点调用深度分析，返回结构化报告。审批待办通知后 LangGraph 在人工审批节点暂停，批准附处置去向、修改后复审或驳回。第5步按法务选定去向向相关人员交付申请书草案、监控报告或归档记录。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.6" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#476574" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#1c3948}.heading{font-size:34px;font-weight:700}.subtitle{font-size:19px;fill:#506b78}.title{font-size:21px;font-weight:700}.body{font-size:16px;fill:#3d5764}.headnote{font-size:15px;fill:#385566}.tag{font-size:16px;fill:#3d5f70;paint-order:stroke fill;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.center{text-anchor:middle}.line{fill:none;stroke:#476574;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.branch{fill:none;stroke:#476574;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+  </defs>
+<rect x="0" y="0" width="1320" height="1390" rx="0" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="44" y="55" class="heading">商标公告监测与异议准备</text>
+<text x="44" y="91" class="subtitle">从公告入库、分类与时限核算，到人工审批和定向交付</text>
+<path d="M44 108H1276" stroke="#ccdadf"/>
+<path data-from="intake" data-to="classification" d="M611 194V233" class="line"/>
+<path data-from="intake" data-to="deadline" d="M678 194V209H1082V233" class="line"/>
+<path data-from="classification" data-to="route" d="M611 312V341" class="line"/>
+<path data-from="classification" data-to="fast-review" d="M424 268H330" class="line"/>
+<path data-from="fast-review" data-to="route" d="M189 312V363H424" class="line"/>
+<path data-from="route" data-to="screening-log" d="M424 381H189V432" class="line"/>
+<path data-from="route" data-to="analysis" d="M611 401V448" class="line"/>
+<path data-from="deadline" data-to="urgent" d="M1082 337V435" class="line"/>
+<path data-from="analysis" data-to="task" d="M611 542V593" class="line"/>
+<path data-from="urgent" data-to="task" d="M1082 528V631H799" class="line"/>
+<path data-from="screening-log" data-to="task" d="M189 545V621H424" class="line"/>
+<path data-from="task" data-to="approval" d="M611 674V719" class="line"/>
+<path data-from="approval" data-to="edit" d="M402 763H332" class="line"/>
+<path data-from="edit" data-to="task" d="M189 724V653H424" class="line"/>
+<path data-from="approval" data-to="reject" d="M820 763H908" class="line"/>
+<path data-from="reject" data-to="task" d="M1110 724V657H799" class="line"/>
+<path data-from="approval" data-to="dispatch" d="M611 832V906" class="line"/>
+<path data-from="reject" data-to="dispatch" d="M1091 822V944H799" class="line"/>
+<path data-from="dispatch" data-to="draft" d="M611 983V1020H232V1054" class="line"/>
+<path data-from="dispatch" data-to="watch-output" d="M611 1020V1054" class="line"/>
+<path data-from="dispatch" data-to="archive" d="M611 1020H1068V1054" class="line"/>
+<g id="intake">
+<rect x="424" y="124" width="374" height="70" rx="11" fill="#f0f6f9" stroke="#a2beca" stroke-width="1.4"/>
+<text x="440" y="155" class="title" style="fill:#244c5f">1　公告采集与对账</text>
+<text x="440" y="181" class="body">缺期、缺页登记补采；已核实记录入库。</text>
+</g>
+<g id="classification">
+<rect x="424" y="234" width="374" height="78" rx="11" fill="#f0f6f9" stroke="#a2beca" stroke-width="1.4"/>
+<text x="440" y="265" class="title" style="fill:#244c5f">2　筛选分类</text>
+<text x="440" y="291" class="body">规则筛查，必要时调用一次模型分类。</text>
+</g>
+<g id="fast-review">
+<rect x="44" y="234" width="286" height="78" rx="11" fill="#fff6e9" stroke="#d6b57b" stroke-width="1.4"/>
+<text x="60" y="265" class="title" style="fill:#805523">待人工确认</text>
+<text x="60" y="291" class="body">法务快审后指定分类，留存理由。</text>
+</g>
+<g id="route">
+<rect x="424" y="342" width="374" height="58" rx="11" fill="#f7f9fa" stroke="#c7d2d8" stroke-width="1.4"/>
+<text x="440" y="373" class="title" style="fill:#3d5866">按确认的类别分流</text>
+</g>
+<g id="deadline">
+<rect x="891" y="234" width="386" height="103" rx="11" fill="#f0f6f9" stroke="#a2beca" stroke-width="1.4"/>
+<text x="907" y="265" class="title" style="fill:#244c5f">3　核算时限并启动独立提醒</text>
+<text x="907" y="291" class="body">按公告日期、适用规则和工作日历计算。</text>
+<text x="907" y="313" class="body">法定剩余日数与内部剩余工时动态更新。</text>
+</g>
+<g id="screening-log">
+<rect x="44" y="433" width="286" height="112" rx="11" fill="#f7f9fa" stroke="#c7d2d8" stroke-width="1.4"/>
+<text x="60" y="464" class="title" style="fill:#3d5866">分类处置队列</text>
+<text x="60" y="490" class="body">忽略 → 留痕，抽检后可重开</text>
+<text x="60" y="512" class="body">监控 → 设回访日，变化时重筛</text>
+</g>
+<g id="analysis">
+<rect x="424" y="449" width="374" height="93" rx="11" fill="#f3edf8" stroke="#af98bf" stroke-width="1.4"/>
+<text x="440" y="480" class="title" style="fill:#633f7f">4　深度分析 · 普通节点</text>
+<text x="440" y="506" class="body">传入目标商标与检索上下文；</text>
+<text x="440" y="528" class="body">最终报告写入 analysis_report。</text>
+</g>
+<g id="urgent">
+<rect x="891" y="436" width="386" height="92" rx="11" fill="#fff6e9" stroke="#d6b57b" stroke-width="1.4"/>
+<text x="907" y="467" class="title" style="fill:#805523">临期、期限待核或疑似逾期</text>
+<text x="907" y="493" class="body">优先通知法务，提交已有材料。</text>
+<text x="907" y="515" class="body">等待分类、分析或补证期间持续提醒。</text>
+</g>
+<g id="task">
+<rect x="424" y="594" width="374" height="80" rx="11" fill="#f0f6f9" stroke="#a2beca" stroke-width="1.4"/>
+<text x="440" y="625" class="title" style="fill:#244c5f">创建审批待办，推送案件卡</text>
+<text x="440" y="651" class="body">按案号与修订版本去重投递。</text>
+</g>
+<g id="approval">
+<rect x="402" y="720" width="418" height="112" rx="11" fill="#ddf1e4" stroke="#73a88b" stroke-width="2"/>
+<text x="418" y="751" class="title" style="fill:#17553a">人工审批　interrupt()</text>
+<text x="418" y="777" class="body">暂停主图，等待授权法务确认。</text>
+<text x="418" y="799" class="body">高亮法定剩余天数、内部剩余可用工时。</text>
+<text x="418" y="821" class="body">无回复则催办、升级。</text>
+</g>
+<g id="edit">
+<rect x="44" y="725" width="288" height="95" rx="11" fill="#edf7ee" stroke="#a1c1ac" stroke-width="1.4"/>
+<text x="60" y="756" class="title" style="fill:#24583f">edit　修改或补证</text>
+<text x="60" y="782" class="body">法务修改稿件或安排补查；</text>
+<text x="60" y="804" class="body">修订留版，重新请求审批。</text>
+</g>
+<g id="reject">
+<rect x="909" y="725" width="368" height="97" rx="11" fill="#edf7ee" stroke="#a1c1ac" stroke-width="1.4"/>
+<text x="925" y="756" class="title" style="fill:#24583f">reject　驳回并记录理由</text>
+<text x="925" y="782" class="body">退回处理后重审，或由法务明确选归档。</text>
+</g>
+<g id="dispatch">
+<rect x="424" y="907" width="374" height="76" rx="11" fill="#f0f6f9" stroke="#a2beca" stroke-width="1.4"/>
+<text x="440" y="938" class="title" style="fill:#244c5f">5　办理已选定的业务去向</text>
+<text x="440" y="964" class="body">按法务签认的版本和处置选项生成结果。</text>
+</g>
+<g id="draft">
+<rect x="44" y="1055" width="376" height="99" rx="11" fill="#edf7ee" stroke="#a1c1ac" stroke-width="1.4"/>
+<text x="60" y="1086" class="title" style="fill:#24583f">异议申请书草案</text>
+<text x="60" y="1112" class="body">定向交付经办法务或受托代理人。</text>
+<text x="60" y="1134" class="body">签收后由人工签章、提交。</text>
+</g>
+<g id="watch-output">
+<rect x="445" y="1055" width="345" height="99" rx="11" fill="#edf7ee" stroke="#a1c1ac" stroke-width="1.4"/>
+<text x="461" y="1086" class="title" style="fill:#24583f">监控报告</text>
+<text x="461" y="1112" class="body">发送至品牌负责人的工作台，</text>
+<text x="461" y="1134" class="body">按订阅配置纳入企业监测摘要。</text>
+</g>
+<g id="archive">
+<rect x="822" y="1055" width="455" height="99" rx="11" fill="#edf7ee" stroke="#a1c1ac" stroke-width="1.4"/>
+<text x="838" y="1086" class="title" style="fill:#24583f">归档记录</text>
+<text x="838" y="1112" class="body">写入企业案卷，保存理由和审批版本，</text>
+<text x="838" y="1134" class="body">向经办人发送归档回执。</text>
+</g>
+<text x="843" y="202" class="tag center">入库即并行</text>
+<text x="377" y="295" class="tag center">低置信／冲突</text>
+<text x="189" y="352" class="tag center">人工选定</text>
+<text x="651" y="335" class="tag center">可判定</text>
+<text x="244" y="404" class="tag center">忽略／监控</text>
+<text x="680" y="430" class="tag center">深度分析</text>
+<text x="319" y="609" class="tag center">正式交付须审批</text>
+<text x="1001" y="620" class="tag center">紧急送审</text>
+<text x="299" y="675" class="tag center">新版重审</text>
+<text x="967" y="680" class="tag center">退回重审</text>
+<text x="682" y="871" class="tag center">approve ＋ 处置去向</text>
+<text x="985" y="934" class="tag center">明确选择结案归档</text>
+<rect x="44" y="1185" width="1233" height="180" rx="12" fill="#f6f8f9" stroke="#d3dee2" stroke-width="1.4"/>
+<text x="61" y="1219" class="title">异常、重试与恢复</text>
+<text x="62" y="1250" class="title" style="font-size:17px;fill:#3e6376">可自动重试</text>
+<text x="62" y="1277" class="body">采集、分类超时、只读取证和通知投递遇瞬时故障时，</text>
+<text x="62" y="1301" class="body">在限次与时限内退避重试。通知按业务键去重。</text>
+<text x="690" y="1250" class="title" style="font-size:17px;fill:#785026">必须人工接手</text>
+<text x="690" y="1277" class="body">分类超时耗尽转法务快审；日期冲突转人工核期；</text>
+<text x="690" y="1301" class="body">分析提前结束则用已有材料和缺口生成报告送审。</text>
+<path d="M669 1237V1313" stroke="#cdd9de"/><path d="M61 1322H1258" stroke="#cdd9de"/>
+<text x="62" y="1350" class="headnote">LangGraph 按已提交的检查点恢复外层节点。Pi 的查库、法规与案例检索及工具重试由第 4 步内部处理。</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "trademark": "./trademark_monitor_agent/graph.py:echo_graph"
+  }
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="807" viewBox="0 0 1040 807" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">第 4 步内部 · Pi agent-core 取证循环</title>
+  <desc id="desc">第 4 步的普通节点传入目标商标和授权检索范围。Pi agent-core 自主查商标注册库、在先权利库、法条与判例，有限重试只读暂态故障。越权、来源冲突或预算耗尽时，返回同一结构的部分报告并注明待核事项。外层节点只写入 analysis_report，随后在第 5 步前暂停等待人工审批。正式提交由人办理。</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7.8" refY="4.5" orient="auto"><path d="M1 1 8 4.5 1 8" fill="none" stroke="#486473" stroke-width="1.7" stroke-linejoin="round"/></marker>
+    <marker id="back" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7.8" refY="4.5" orient="auto"><path d="M1 1 8 4.5 1 8" fill="none" stroke="#75528c" stroke-width="1.7" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#203b49}
+      .title{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#516671}
+      .h{font-size:21px;font-weight:700}.body{font-size:16px}.edge{font-size:15px;fill:#415f6d}
+      .back-label{font-size:15px;fill:#634576}.center{text-anchor:middle}
+      .go,.return{fill:none;stroke:#486473;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}
+      .return{stroke:#75528c;marker-end:url(#back)}
+    </style>
+  </defs>
+  <rect width="1040" height="807" fill="white" rx="12"/>
+  <text x="36" y="47" class="title">第 4 步内部 · Pi agent-core 取证循环</text>
+  <text x="36" y="78" class="sub">Pi 根据已获证据决定先查什么、再补查什么。调用方只接收最终结构化报告。</text>
+  <path d="M36 97H1004" stroke="#cbd8de"/>
+
+  <g fill="none" aria-hidden="true">
+    <path class="go" d="M520 151V187"/>
+    <path class="go" d="M450 261V287H267V318"/>
+    <path class="go" d="M590 261V287H773V318"/>
+    <path class="return" d="M114 319V223H345"/>
+    <path class="return" d="M926 319V223H695"/>
+    <path class="go" d="M773 413V490"/>
+    <path class="go" d="M575 394H518V454H348V490"/>
+    <path class="go" d="M202 413V490"/>
+    <path class="go" d="M269 568V592H478V614"/>
+    <path class="go" d="M771 568V592H562V614"/>
+  </g>
+  <g id="input">
+    <rect x="278" y="112" width="484" height="39" rx="19" fill="#f2f7f9" stroke="#bacbd2"/>
+    <text x="520" y="138" class="body center">输入 · 目标商标 + 检索上下文（企业授权、范围与版本）</text>
+  </g>
+  <g id="choose">
+    <rect x="346" y="188" width="348" height="73" rx="10" fill="#f4eef9" stroke="#8d6aa5" stroke-width="1.7"/>
+    <text x="520" y="219" class="h center" style="fill:#5d4075">模型选择下一步</text>
+    <text x="520" y="244" class="body center">结合已读原文、未解问题和上轮反馈</text>
+  </g>
+  <text x="224" y="212" class="back-label center">返回原文片段，或记录未找到</text>
+  <text x="814" y="212" class="back-label center">返回可修正的具体错误</text>
+  <text x="358" y="278" class="edge center">需更多证据</text>
+  <text x="688" y="278" class="edge center">提交比较草稿</text>
+  <g id="read">
+    <rect x="69" y="319" width="396" height="94" rx="10" fill="#f2f7f9" stroke="#a8bdc7" stroke-width="1.3"/>
+    <text x="89" y="351" class="h">选择并调用授权的只读工具</text>
+    <text x="89" y="380" class="body">检索商标注册库、在先权利库、法条或判例。</text>
+    <text x="89" y="401" class="body">暂态故障在预算内重试，读取结果保留出处。</text>
+  </g>
+  <g id="verify">
+    <rect x="575" y="319" width="396" height="94" rx="10" fill="#f2f7f9" stroke="#a8bdc7" stroke-width="1.3"/>
+    <text x="595" y="351" class="h">核对草稿与引用</text>
+    <text x="595" y="380" class="body">检查商标号、项目及引文位置，</text>
+    <text x="595" y="401" class="body">要求事实、分析和待核事项分开列出。</text>
+  </g>
+  <text x="132" y="452" class="edge center">越权或预算耗尽</text>
+  <text x="427" y="445" class="edge center">来源冲突或纠错耗尽</text>
+  <text x="812" y="452" class="edge center">校验通过</text>
+  <g id="partial">
+    <rect x="69" y="491" width="396" height="77" rx="10" fill="#fff7eb" stroke="#d9b987"/>
+    <text x="89" y="523" class="h" style="fill:#79561f">形成带缺口的分析报告</text>
+    <text x="89" y="551" class="body">写入已核实的内容、出处和待核问题。</text>
+  </g>
+  <g id="complete">
+    <rect x="575" y="491" width="396" height="77" rx="10" fill="#edf6ef" stroke="#a3bfad"/>
+    <text x="595" y="523" class="h" style="fill:#335c40">形成通过校验的分析报告</text>
+    <text x="595" y="551" class="body">列出支持与不利因素，缺证项标为待核。</text>
+  </g>
+  <rect x="346" y="615" width="348" height="44" rx="22" fill="#294d5b"/>
+  <text x="520" y="644" class="h center" style="fill:white;font-size:19px">返回同一结构的最终报告</text>
+  <path d="M36 684H1004" stroke="#cbd8de" stroke-dasharray="4 5"/>
+  <g id="approval-handoff">
+    <rect x="69" y="701" width="902" height="83" rx="10" fill="#f2f7f9" stroke="#a8bdc7"/>
+    <text x="89" y="732" class="h">回到主图 · 第 4 步 → 人工审批 → 第 5 步</text>
+    <text x="89" y="761" class="body">普通节点只更新 analysis_report。主图通知法务并以 interrupt() 暂停；第 5 步依人工决定办理，正式提交由人执行。</text>
+  </g>
+</svg>

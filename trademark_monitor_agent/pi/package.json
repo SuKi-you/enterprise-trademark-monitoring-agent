@@ -1,0 +1,10 @@
+{
+  "name": "trademark-analysis-pi",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.19.0"},
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.8.0",
+    "@earendil-works/pi-ai": "1.8.0"
+  }
+}
