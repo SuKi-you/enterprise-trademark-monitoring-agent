@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import ConfigDict, Field, RootModel, with_config
+from pydantic import BaseModel, ConfigDict, Field, RootModel, with_config
 from typing_extensions import TypedDict
 
 TriageCategory = Literal["ignore", "monitor", "deep_analysis"]
@@ -43,6 +43,44 @@ class TriageResult(RootModel[TriageFields]):
     """分类建议及置信度。"""
 
     model_config = ConfigDict(revalidate_instances="always")
+
+
+class TriageAssessment(BaseModel):
+    """模型输出的公告比对结果，由业务规则换算成初筛分类。"""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    brief_reason: str = Field(
+        min_length=1, description="简述两方标识的字形、读音、含义和指定商品或服务的比对依据。"
+    )
+    mark_similarity: Literal[
+        "exact_or_core_contained",
+        "full_pinyin_or_homophone",
+        "translation_or_high_similar",
+        "single_char_coincidence",
+        "unrelated",
+    ] = Field(
+        description=(
+            "标识近似类型，优先识别完整拼音或整体同音不同字。"
+            "英文直译和仍易混淆的近音字、形近字变体属于 translation_or_high_similar。"
+            "整体音、形、义均完全无关且仅巧合重合一个常见字时才选 single_char_coincidence。"
+        )
+    )
+    goods_relation: Literal[
+        "same_or_similar", "cross_class_related", "cross_class_unrelated", "insufficient_info",
+    ] = Field(
+        description=(
+            "优先比较具体商品或服务。仅有尼斯类号时按常规行业边界判断。"
+            "跨类有常见上下游、渠道或场景交叉选 cross_class_related，明显无商业交集选 cross_class_unrelated。"
+            "确实无法判断时才选 insufficient_info。"
+        )
+    )
+    has_ambiguity_or_conflict: bool = Field(
+        description=(
+            "只有信息缺失或冲突实质性影响分类结论时为 true。"
+            "标识已明确无关或仅单字巧合时，缺少商品清单本身不构成歧义。"
+        )
+    )
 
 
 class AnalysisReport(RootModel[AnalysisFields]):

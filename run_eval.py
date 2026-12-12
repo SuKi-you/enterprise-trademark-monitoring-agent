@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -11,11 +12,13 @@ from pathlib import Path
 from statistics import mean
 from uuid import uuid4
 
+from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 from langgraph.types import Command
 
-from run_real import build_services
+from run_real import ENV_FILE, build_services
 from trademark_monitor_agent.graph import graph
 from trademark_monitor_agent.mock_db import INTERNAL_RIGHTS
 from trademark_monitor_agent.nodes import NodeServices
@@ -88,6 +91,24 @@ def check_hard_rules(actual_category: str | None, expected_category: str, report
     return all(not aliases.isdisjoint(headings) for aliases in REPORT_SECTIONS)
 
 
+def build_judge_model() -> ChatOpenAI:
+    """使用固定模型和生成参数对报告评分。"""
+    load_dotenv(ENV_FILE, override=False)
+    key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+    if not key:
+        raise ValueError(f"请在 {ENV_FILE} 的 DEEPSEEK_API_KEY= 后填写 API Key")
+    return ChatOpenAI(
+        model="deepseek-flash",
+        base_url="https://api.deepseek.com",
+        api_key=key,
+        use_responses_api=False,
+        extra_body={"thinking": {"type": "disabled"}, "max_tokens": 1024},
+        temperature=0,
+        timeout=60,
+        max_retries=1,
+    )
+
+
 async def judge_with_llm(
     report_text: str, expected_factors: list[str], *, model: BaseChatModel | None = None,
 ) -> float:
@@ -95,9 +116,7 @@ async def judge_with_llm(
     if not expected_factors:
         return 0.0
     if model is None:
-        model = build_services().triage_model
-    if model is None:
-        raise ValueError("未配置语义裁判模型")
+        model = build_judge_model()
     materials = {"生成的报告": report_text, "标准要求": expected_factors}
     try:
         reply = await model.ainvoke([
@@ -172,6 +191,7 @@ async def run_evaluation(cases: list[dict], services: NodeServices) -> None:
     correct = 0
     hard_rule_passes = 0
     judged_scores: list[float] = []
+    judge_model = None
     interrupt_counts: Counter[str] = Counter()
     print(f"{'CASE ID':<12}  {'EXPECTED':<14}  {'ACTUAL':<14}  分类  硬规则  语义覆盖  人工干预次数  状态", flush=True)
     print("-" * 98, flush=True)
@@ -209,8 +229,10 @@ async def run_evaluation(cases: list[dict], services: NodeServices) -> None:
         factors = expected["report_must_include_factors"]
         score = "-" if hard_rules_passed else "0.0%"
         if hard_rules_passed and factors:
+            if judge_model is None:
+                judge_model = build_judge_model()
             report_text = json.dumps(report, ensure_ascii=False) if isinstance(report, dict) else report or ""
-            coverage = await judge_with_llm(report_text, factors, model=services.triage_model)
+            coverage = await judge_with_llm(report_text, factors, model=judge_model)
             judged_scores.append(coverage)
             score = f"{coverage:.1%}"
 

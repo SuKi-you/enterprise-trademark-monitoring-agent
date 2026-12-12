@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国商标公告智审台 · 法律风控卷宗</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Source Han Serif SC"', '"Noto Serif SC"', '"STZhongsong"', '"华文中宋"', '"Songti SC"', '"STSong"', '"SimSun"', 'Georgia', 'serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+          },
+          colors: {
+            paper: {
+              50: '#FCFBF8',
+              100: '#F7F4EE',
+              200: '#EFEAE0',
+              300: '#E3DDD2',
+            },
+            ink: {
+              950: '#181715',
+              900: '#23211E',
+              700: '#4A4640',
+              500: '#767067',
+              400: '#9B9489',
+            },
+            cinnabar: {
+              50: '#FDF3F2',
+              100: '#FAE3E1',
+              200: '#F0C0BC',
+              600: '#B53835',
+              700: '#992826',
+              800: '#7D1F1D',
+            },
+            pine: {
+              50: '#F2F7F4',
+              100: '#E1EFE7',
+              200: '#C2DEC9',
+              700: '#1F5C3A',
+              800: '#17472C',
+            },
+            ochre: {
+              50: '#FCF8EE',
+              100: '#F7ECD3',
+              200: '#E8D29F',
+              700: '#9A6314',
+              800: '#7A4D0D',
+            },
+            indigoInk: {
+              50: '#F2F6FA',
+              100: '#E1ECF5',
+              200: '#BDD4E8',
+              700: '#254E70',
+            }
+          },
+          boxShadow: {
+            dossier: '0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 14px -4px rgba(24, 23, 21, 0.05)',
+            dock: '0 8px 30px -6px rgba(24, 23, 21, 0.14), 0 1px 3px rgba(24, 23, 21, 0.06)',
+            drawer: '-14px 0 40px -6px rgba(24, 23, 21, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #F7F4EE;
+      color: #181715;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* 暖灰极细滚动条 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D7D0C4; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8AFA0; }
+
+    /* 画布极淡暖点阵底纹 */
+    .canvas-dot-grid {
+      background-color: #FAF8F3;
+      background-image: radial-gradient(#DDD6C9 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* 工作流激活连线流动动画 */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .edge-flowing {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1s linear infinite;
+    }
+
+    /* 节点呼吸微光 */
+    @keyframes nodeBreath {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(37, 78, 112, 0)); }
+      50% { filter: drop-shadow(0 0 7px rgba(37, 78, 112, 0.28)); }
+    }
+    .node-breathing {
+      animation: nodeBreath 2s ease-in-out infinite;
+    }
+
+    /* 脉冲光点 */
+    @keyframes pulseDot {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 1.8s cubic-bezier(0.2, 0, 0.2, 1) infinite;
+    }
+
+    /* 纸面骨架屏流光 */
+    @keyframes shimmerWarm {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-warm {
+      background: linear-gradient(90deg, #EFEAE0 25%, #E6DFD2 50%, #EFEAE0 75%);
+      background-size: 200% 100%;
+      animation: shimmerWarm 1.6s infinite linear;
+    }
+
+    /* 抽屉平滑过渡 */
+    .drawer-closed { transform: translateX(100%); }
+    .drawer-open { transform: translateX(0); }
+
+    /* 标样画廊四角取景细线 */
+    .specimen-frame {
+      position: relative;
+      background: linear-gradient(180deg, #FDFCFA 0%, #F8F5EE 100%);
+    }
+    .specimen-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: #C9C0B1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-cinnabar-100 selection:text-cinnabar-800">
+
+  <!-- ================= 顶部纸墨编辑部导航栏 ================= -->
+  <header class="h-14 bg-paper-50 border-b border-paper-300 px-5 flex items-center justify-between shrink-0 z-20">
+    <!-- 左侧律所卷宗抬头 -->
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg border border-ink-900/20 bg-paper-100 flex items-center justify-center text-ink-900">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-baseline gap-2.5">
+          <h1 class="font-serif text-[16px] font-bold tracking-wide text-ink-950">中国商标公告智审台</h1>
+          <span class="hidden lg:inline text-[11px] text-ink-500 tracking-wider">法律风控卷宗 · 案卷智审系统</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中间状态筛选胶囊 -->
+    <nav id="status-tabs" class="hidden md:flex items-center gap-1 bg-paper-200/80 p-1 rounded-lg border border-paper-300">
+      <button data-status="all" class="status-tab px-3 py-1 rounded-md text-xs font-medium transition-all bg-paper-50 text-ink-950 shadow-sm cursor-pointer">
+        全部 <span class="ml-1 text-[11px] text-ink-500 tabular-nums" data-count="all">0</span>
+      </button>
+      <button data-status="pending" class="status-tab px-3 py-1 rounded-md text-xs font-medium transition-all text-ink-700 hover:text-ink-950 cursor-pointer">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-cinnabar-600 mr-1 align-middle"></span>待审阅
+        <span class="ml-1 text-[11px] text-cinnabar-700 font-semibold tabular-nums" data-count="pending">0</span>
+      </button>
+      <button data-status="running" class="status-tab px-3 py-1 rounded-md text-xs font-medium transition-all text-ink-700 hover:text-ink-950 cursor-pointer">
+        办理中 <span class="ml-1 text-[11px] text-indigoInk-700 font-semibold tabular-nums" data-count="running">0</span>
+      </button>
+      <button data-status="completed" class="status-tab px-3 py-1 rounded-md text-xs font-medium transition-all text-ink-700 hover:text-ink-950 cursor-pointer">
+        已办结 <span class="ml-1 text-[11px] text-pine-700 tabular-nums" data-count="completed">0</span>
+      </button>
+    </nav>
+
+    <!-- 右侧操作组 -->
+    <div class="flex items-center gap-2">
+      <div class="flex items-center bg-paper-100 border border-paper-300 rounded-lg overflow-hidden">
+        <select id="announcement-select" class="bg-transparent text-xs text-ink-900 pl-2.5 pr-6 py-1.5 focus:outline-none max-w-[168px] truncate cursor-pointer">
+          <option value="">随机抽取本地公告</option>
+        </select>
+        <button id="btn-simulate" class="px-3.5 py-1.5 bg-ink-950 hover:bg-ink-900 active:bg-black text-paper-50 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5.14v14l11-7-11-7z"/>
+          </svg>
+          <span>触发监测</span>
+        </button>
+      </div>
+
+      <button id="btn-open-custom" class="px-3 py-1.5 bg-paper-50 hover:bg-paper-200/70 border border-paper-300 rounded-lg text-xs font-medium text-ink-900 transition-colors cursor-pointer">
+        录入公告
+      </button>
+
+      <button id="btn-refresh" class="p-1.5 bg-paper-50 hover:bg-paper-200/70 border border-paper-300 rounded-lg text-ink-500 hover:text-ink-950 transition-colors cursor-pointer" title="刷新卷宗列表">
+        <svg id="refresh-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 主工作区（左卷宗收件箱 + 右审阅台） ================= -->
+  <div class="flex-1 flex min-h-0 overflow-hidden">
+
+    <!-- 左侧：卷宗收件箱 -->
+    <aside class="w-[320px] lg:w-[344px] bg-paper-100 border-r border-paper-300 flex flex-col shrink-0">
+      <div class="px-4 pt-4 pb-3 border-b border-paper-300">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-serif text-[14px] font-bold text-ink-950 tracking-wide">卷宗收件箱</h2>
+          <span id="poll-indicator" class="inline-flex items-center gap-1.5 text-[11px] text-ink-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-pine-700"></span>服务正常
+          </span>
+        </div>
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input id="search-input" type="text" placeholder="按商标名或申请号筛选卷宗…"
+            class="w-full pl-8 pr-3 py-1.5 text-xs bg-paper-50 border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700 transition-colors placeholder:text-ink-400" />
+        </div>
+      </div>
+
+      <div id="task-list" class="flex-1 overflow-y-auto divide-y divide-paper-300/80">
+        <!-- 动态渲染卷宗条目 -->
+      </div>
+    </aside>
+
+    <!-- 右侧：主审阅卷宗工作台 -->
+    <main class="flex-1 flex flex-col min-w-0 bg-paper-100 relative overflow-hidden">
+      <!-- 滚动卷宗主体 -->
+      <div id="case-scroll" class="flex-1 overflow-y-auto">
+        <div id="case-body" class="max-w-[1040px] mx-auto px-6 lg:px-8 pt-6 pb-32">
+          <!-- 动态渲染卷宗内容 -->
+        </div>
+      </div>
+
+      <!-- 底部悬浮纸墨签认指挥条（与上方渲染解耦，轮询不丢草稿） -->
+      <div id="gate-bar-wrap" class="hidden pointer-events-none absolute bottom-0 inset-x-0 px-6 lg:px-8 pb-4 pt-6 bg-gradient-to-t from-paper-100 via-paper-100/90 to-transparent z-20">
+        <div id="gate-bar" class="pointer-events-auto max-w-[1040px] mx-auto bg-paper-50/95 backdrop-blur-md border border-ink-900/20 rounded-2xl shadow-dock">
+          <!-- 动态渲染签认操作条 -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= 右侧滑出：原始证据溯源抽屉 ================= -->
+  <div id="evidence-backdrop" class="fixed inset-0 bg-ink-950/25 backdrop-blur-[1px] z-40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="evidence-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper-50 shadow-drawer border-l border-paper-300 z-50 flex flex-col transition-transform duration-200 ease-out drawer-closed">
+    <div class="h-14 px-5 border-b border-paper-300 flex items-center justify-between shrink-0 bg-paper-100">
+      <div class="min-w-0">
+        <h3 class="font-serif text-sm font-bold text-ink-950">原始档案溯源</h3>
+        <p id="drawer-subtitle" class="text-[11px] text-ink-500 font-mono truncate mt-0.5"></p>
+      </div>
+      <button id="btn-close-drawer" class="p-1.5 rounded-lg text-ink-500 hover:text-ink-950 hover:bg-paper-200 transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="drawer-content" class="flex-1 overflow-y-auto p-5">
+      <!-- 动态渲染档案原文 -->
+    </div>
+  </aside>
+
+  <!-- ================= 自定义公告录入弹窗 ================= -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="custom-modal-backdrop" class="absolute inset-0 bg-ink-950/35 backdrop-blur-[1px]"></div>
+    <div class="relative bg-paper-50 rounded-2xl border border-paper-300 shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-paper-300 flex items-center justify-between bg-paper-100">
+        <div>
+          <h3 class="font-serif text-[15px] font-bold text-ink-950">录入自定义公告测试</h3>
+          <p class="text-xs text-ink-500 mt-0.5">注入一条新公告，验证风险初筛、并行核期与深度证据比对全链路</p>
+        </div>
+        <button id="btn-close-modal" class="p-1.5 rounded-lg text-ink-500 hover:text-ink-950 hover:bg-paper-200 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 快捷法务演练场景 -->
+      <div class="px-6 pt-4 pb-1 flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-medium text-ink-400">快捷场景：</span>
+        <button type="button" data-preset="homophone" class="preset-btn px-2.5 py-1 rounded-md text-[11px] font-medium bg-cinnabar-50 text-cinnabar-700 hover:bg-cinnabar-100 border border-cinnabar-200 cursor-pointer">高危同音抢注</button>
+        <button type="button" data-preset="cross_monitor" class="preset-btn px-2.5 py-1 rounded-md text-[11px] font-medium bg-ochre-50 text-ochre-700 hover:bg-ochre-100 border border-ochre-200 cursor-pointer">跨类无关监控</button>
+        <button type="button" data-preset="urgent_ignore" class="preset-btn px-2.5 py-1 rounded-md text-[11px] font-medium bg-paper-200 text-ink-700 hover:bg-paper-300/70 border border-paper-300 cursor-pointer">临期单字巧合</button>
+      </div>
+
+      <form id="custom-form" class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">公告商标名称 <span class="text-cinnabar-600">*</span></label>
+            <input name="name" required placeholder="例如：七川智行 / 星曜引擎"
+              class="w-full px-3 py-2 text-xs bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">申请号 <span class="text-cinnabar-600">*</span></label>
+            <input name="application_number" required placeholder="例如：89012345"
+              class="w-full px-3 py-2 text-xs font-mono bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">尼斯类别 (1-45) <span class="text-cinnabar-600">*</span></label>
+            <input name="nice_class" type="number" min="1" max="45" required value="9"
+              class="w-full px-3 py-2 text-xs font-mono bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">公告日期</label>
+            <input name="published_on" type="date"
+              class="w-full px-3 py-2 text-xs font-mono bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">公告期号</label>
+            <input name="issue" value="第1928期"
+              class="w-full px-3 py-2 text-xs bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">申请人</label>
+            <input name="applicant" placeholder="例如：某智慧出行科技有限公司"
+              class="w-full px-3 py-2 text-xs bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-700 mb-1">公告程序</label>
+            <input name="procedure" value="初步审定公告"
+              class="w-full px-3 py-2 text-xs bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-ink-700 mb-1">指定商品 / 服务项目（可选）</label>
+          <textarea name="goods_services" rows="2" placeholder="例如：运输；货运；物流运输；网约车出行服务"
+            class="w-full px-3 py-2 text-xs bg-white border border-paper-300 rounded-lg focus:outline-none focus:border-ink-700 resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-paper-300">
+          <button type="button" id="btn-cancel-modal" class="px-4 py-2 rounded-lg text-xs font-medium text-ink-700 hover:bg-paper-200 cursor-pointer">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-lg text-xs font-medium bg-ink-950 hover:bg-ink-900 text-paper-50 cursor-pointer">提交并启动核查</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= Toast 提示容器 ================= -->
+  <div id="toast-container" class="fixed top-16 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (() => {
+      const API_BASE = (window.location.protocol === 'file:' || (window.location.hostname && window.location.port && window.location.port !== '8000'))
+        ? 'http://127.0.0.1:8000'
+        : '';
+
+      const appState = {
+        tasks: [],
+        announcements: [],
+        filterStatus: 'all',
+        searchQuery: '',
+        selectedId: null,
+        selectedDetail: null,
+        lastGateSignature: null,
+        lastBodySignature: null,
+        pollTimer: null,
+        isSubmittingGate: false,
+      };
+
+      const CATEGORY_META = {
+        deep_analysis: { label: '高危深查', short: '高危深查', badge: 'bg-cinnabar-50 text-cinnabar-700 border-cinnabar-200', bar: 'bg-cinnabar-600' },
+        monitor: { label: '持续监控', short: '持续监控', badge: 'bg-ochre-50 text-ochre-700 border-ochre-200', bar: 'bg-ochre-700' },
+        ignore: { label: '低危忽略', short: '低危忽略', badge: 'bg-paper-200 text-ink-700 border-paper-300', bar: 'bg-ink-400' },
+      };
+
+      const FIELD_LABELS = {
+        name: '商标标识',
+        application_number: '申请号',
+        registration_number: '注册号',
+        nice_class: '尼斯类别',
+        issue: '公告期号',
+        published_on: '公告日期',
+        procedure: '公告程序',
+        applicant: '申请人',
+        owner: '权利人',
+        status: '权利状态',
+        goods_services: '核定商品/服务',
+        file_id: '内部案卷编号',
+        title: '材料标题',
+        summary: '内容摘要',
+        content: '原文摘录',
+        notes: '备注说明',
+        registered_on: '注册日期',
+        expires_on: '有效期至',
+      };
+
+      const EVIDENCE_CATEGORY_LABELS = {
+        announcement: { label: '初审公告档案', cls: 'bg-indigoInk-50 text-indigoInk-700 border-indigoInk-200' },
+        prior_right: { label: '企业自有在先权利', cls: 'bg-pine-50 text-pine-700 border-pine-200' },
+        registry: { label: '外部商标注册库', cls: 'bg-ochre-50 text-ochre-700 border-ochre-200' },
+        case_evidence: { label: '企业内部案卷摘录', cls: 'bg-paper-200 text-ink-900 border-paper-300' },
+      };
+
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+
+      const formatDateOffset = (daysDelta) => {
+        const d = new Date();
+        d.setDate(d.getDate() + daysDelta);
+        return d.toISOString().slice(0, 10);
+      };
+
+      const toast = (message, type = 'info') => {
+        const container = document.getElementById('toast-container');
+        const styles = {
+          success: 'bg-pine-800 text-paper-50 border-pine-700',
+          error: 'bg-cinnabar-800 text-paper-50 border-cinnabar-700',
+          info: 'bg-ink-950 text-paper-50 border-ink-700',
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium transition-all duration-200 opacity-0 translate-y-1 ${styles[type] || styles.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-1'));
+        setTimeout(() => {
+          el.classList.add('opacity-0', '-translate-y-1');
+          setTimeout(() => el.remove(), 220);
+        }, 3400);
+      };
+
+      async function apiFetch(path, options = {}) {
+        const res = await fetch(`${API_BASE}${path}`, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options,
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+        if (!res.ok) {
+          const detail = (data && typeof data === 'object' && data.detail)
+            ? (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
+            : `请求失败 (${res.status})`;
+          const err = new Error(detail);
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      // ================= 数据同步与轮询 =================
+      async function loadAnnouncements() {
+        try {
+          const list = await apiFetch('/api/announcements');
+          appState.announcements = list || [];
+          const select = document.getElementById('announcement-select');
+          select.innerHTML = '<option value="">随机抽取本地公告</option>' +
+            appState.announcements.map((a) =>
+              `<option value="${esc(a.application_number)}">${esc(a.name)}${a.nice_class ? ` · 第${a.nice_class}类` : ''}</option>`
+            ).join('');
+        } catch (e) {
+          console.warn('加载公告列表失败', e);
+        }
+      }
+
+      async function refreshAll({ silent = false } = {}) {
+        const icon = document.getElementById('refresh-icon');
+        if (!silent) icon.classList.add('animate-spin');
+        try {
+          const tasks = await apiFetch('/api/tasks?status=all');
+          appState.tasks = tasks || [];
+          updateConnectionBadge(true);
+          renderStatusCounts();
+          renderTaskList();
+
+          if (!appState.selectedId && appState.tasks.length > 0) {
+            await selectTask(appState.tasks[0].thread_id);
+          } else if (appState.selectedId) {
+            await refreshSelectedDetail();
+          } else {
+            renderEmptyWorkbench();
+          }
+        } catch (err) {
+          updateConnectionBadge(false);
+          if (!silent) toast(`无法连接后端服务：${err.message}`, 'error');
+        } finally {
+          if (!silent) setTimeout(() => icon.classList.remove('animate-spin'), 300);
+          scheduleNextPoll();
+        }
+      }
+
+      async function refreshSelectedDetail() {
+        if (!appState.selectedId) return;
+        try {
+          const detail = await apiFetch(`/api/task/${encodeURIComponent(appState.selectedId)}`);
+          appState.selectedDetail = detail;
+          renderWorkbench(detail);
+        } catch (err) {
+          if (err.status === 404) {
+            appState.selectedId = null;
+            appState.selectedDetail = null;
+            renderEmptyWorkbench();
+          }
+        }
+      }
+
+      async function selectTask(threadId) {
+        if (appState.selectedId !== threadId) {
+          appState.selectedId = threadId;
+          appState.lastBodySignature = null;
+          appState.lastGateSignature = null;
+          renderTaskList();
+          document.getElementById('case-body').innerHTML = `
+            <div class="space-y-5">
+              <div class="h-44 rounded-2xl shimmer-warm"></div>
+              <div class="grid grid-cols-12 gap-4"><div class="col-span-7 h-44 rounded-2xl shimmer-warm"></div><div class="col-span-5 h-44 rounded-2xl shimmer-warm"></div></div>
+              <div class="h-64 rounded-2xl shimmer-warm"></div>
+            </div>`;
+          document.getElementById('gate-bar-wrap').classList.add('hidden');
+        }
+        await refreshSelectedDetail();
+        scheduleNextPoll();
+      }
+
+      function scheduleNextPoll() {
+        if (appState.pollTimer) clearTimeout(appState.pollTimer);
+        const hasRunning = appState.tasks.some((t) => t.status === 'running')
+          || (appState.selectedDetail && appState.selectedDetail.status === 'running');
+        appState.pollTimer = setTimeout(() => refreshAll({ silent: true }), hasRunning ? 2000 : 12000);
+      }
+
+      function updateConnectionBadge(ok) {
+        const el = document.getElementById('poll-indicator');
+        el.innerHTML = ok
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-pine-700"></span>服务正常`
+          : `<span class="w-1.5 h-1.5 rounded-full bg-cinnabar-600"></span>连接中断`;
+      }
+
+      // ================= 左侧卷宗收件箱 =================
+      function renderStatusCounts() {
+        const counts = { all: appState.tasks.length, pending: 0, running: 0, completed: 0 };
+        appState.tasks.forEach((t) => { if (counts[t.status] !== undefined) counts[t.status]++; });
+        Object.entries(counts).forEach(([k, v]) => {
+          const el = document.querySelector(`[data-count="${k}"]`);
+          if (el) el.textContent = v;
+        });
+      }
+
+      function renderTaskList() {
+        const listEl = document.getElementById('task-list');
+        const q = appState.searchQuery.trim().toLowerCase();
+        const filtered = appState.tasks.filter((t) => {
+          if (appState.filterStatus !== 'all' && t.status !== appState.filterStatus) return false;
+          if (!q) return true;
+          return (t.announcement_name || '').toLowerCase().includes(q)
+            || String(t.application_number || '').toLowerCase().includes(q);
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="px-6 py-16 text-center">
+              <p class="font-serif text-sm font-semibold text-ink-700">卷宗收件箱为空</p>
+              <p class="text-xs text-ink-400 mt-1.5">点击右上角「触发监测」或「录入公告」新建案卷</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((t) => {
+          const active = t.thread_id === appState.selectedId;
+          const cat = CATEGORY_META[t.triage_category];
+          const barColor = t.status === 'running'
+            ? 'bg-indigoInk-700'
+            : t.status === 'failed'
+              ? 'bg-cinnabar-700'
+              : t.status === 'completed'
+                ? 'bg-pine-700'
+                : (t.needs_attention ? 'bg-cinnabar-600' : (cat ? cat.bar : 'bg-ink-400'));
+
+          let statusPill = '';
+          if (t.status === 'running') {
+            statusPill = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-medium bg-indigoInk-50 text-indigoInk-700 border border-indigoInk-200"><span class="w-1.5 h-1.5 rounded-full bg-indigoInk-700 animate-ping"></span>智能取证中</span>`;
+          } else if (t.status === 'pending') {
+            const txt = t.interrupt_type === 'confirm_triage'
+              ? '待初筛快审'
+              : `待法务签认${t.approval_round > 1 ? ` · 第${t.approval_round}轮` : ''}`;
+            statusPill = `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-ochre-50 text-ochre-800 border border-ochre-200">${esc(txt)}</span>`;
+          } else if (t.status === 'completed') {
+            statusPill = `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-pine-50 text-pine-700 border border-pine-200">已办结</span>`;
+          } else {
+            statusPill = `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cinnabar-50 text-cinnabar-700 border border-cinnabar-200">办理异常</span>`;
+          }
+
+          let deadlineTag = '';
+          if (t.deadline_status === 'pending') {
+            deadlineTag = `<span class="text-[11px] font-medium text-cinnabar-700 bg-cinnabar-50 px-1.5 py-0.5 rounded border border-cinnabar-200">期限待核</span>`;
+          } else if (typeof t.remaining_days === 'number') {
+            const urgent = t.needs_attention || t.remaining_days <= 7;
+            const label = t.remaining_days < 0 ? `逾期 ${Math.abs(t.remaining_days)} 天` : `剩 ${t.remaining_days} 天`;
+            deadlineTag = `<span class="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded border ${urgent ? 'text-cinnabar-700 bg-cinnabar-50 border-cinnabar-200' : 'text-ink-500 bg-paper-100 border-paper-300'}">${esc(label)}</span>`;
+          }
+
+          return `
+            <div data-thread-id="${esc(t.thread_id)}"
+              class="task-item group relative px-4 py-3.5 cursor-pointer transition-colors ${active ? 'bg-paper-50 shadow-[inset_0_0_0_1px_rgba(24,23,21,0.06)]' : 'hover:bg-paper-50/70'}">
+              <div class="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full ${barColor} ${active ? 'opacity-100' : 'opacity-45 group-hover:opacity-85'}"></div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-serif text-[14.5px] font-bold text-ink-950 truncate">${esc(t.announcement_name || '未命名公告')}</span>
+                    ${t.nice_class ? `<span class="shrink-0 text-[11px] text-ink-500">· 第${esc(t.nice_class)}类</span>` : ''}
+                  </div>
+                  <div class="text-[11px] font-mono text-ink-400 mt-0.5 truncate">
+                    ${t.application_number ? `#${esc(t.application_number)}` : esc(t.thread_id.slice(0, 12))}
+                  </div>
+                </div>
+                ${cat ? `<span class="shrink-0 text-[11px] font-medium ${t.triage_category === 'deep_analysis' ? 'text-cinnabar-700' : t.triage_category === 'monitor' ? 'text-ochre-700' : 'text-ink-500'}">${cat.short}</span>` : ''}
+              </div>
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">${deadlineTag}${statusPill}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // ================= 核心亮点：纸墨版「双轨办案进度图」（零技术术语） =================
+      function renderWorkflowCanvas(d) {
+        const hasIngest = Boolean(d.trademark_data && d.trademark_data.name);
+        const hasTriage = Boolean(d.triage_result || d.manual_override);
+        const inConfirm = d.interrupt_type === 'confirm_triage';
+        const hasReport = Boolean(d.analysis_report);
+        const hasDisposition = Boolean(d.triage_disposition);
+        const hasDeadline = Boolean(d.time_deadline_info);
+        const deadlineUrgent = Boolean(d.time_deadline_info?.needs_attention);
+        const deadlinePending = d.time_deadline_info?.status && d.time_deadline_info.status !== 'verified';
+        const hasCard = Boolean(d.approval_card);
+        const inApproval = d.interrupt_type === 'human_approval';
+        const hasDelivery = Boolean(d.delivery);
+        const isDone = d.status === 'completed';
+        const isRunning = d.status === 'running';
+        const hasFeedback = Array.isArray(d.feedback_history) && d.feedback_history.length > 0;
+        const roundNo = d.approval_round || 1;
+        const nextSet = new Set(d.next_nodes || []);
+
+        // 推导各节点业务状态
+        const s1 = hasIngest ? 'done' : (isRunning ? 'active' : 'wait');
+        const s2 = inConfirm ? 'paused' : (hasTriage ? 'done' : (isRunning && hasIngest ? 'active' : 'wait'));
+
+        let s3 = 'wait';
+        let s3Sub = '待进入取证';
+        if (hasReport) {
+          s3 = 'done';
+          s3Sub = '已产出比对报告';
+        } else if (isRunning && (hasTriage || nextSet.has('deep_analysis')) && d.triage_category !== 'ignore' && d.triage_category !== 'monitor') {
+          s3 = 'active';
+          s3Sub = '正在检索档案与在先权利…';
+        } else if (hasDisposition) {
+          s3 = 'skipped';
+          s3Sub = d.triage_category === 'monitor' ? '已登记持续监控' : '低危自动分流跳过';
+        } else if (isRunning && hasFeedback && !hasReport) {
+          s3 = 'active';
+          s3Sub = '正按法务意见补充取证…';
+        }
+
+        let sDl = 'wait';
+        let sDlSub = '等待核算异议期';
+        if (hasDeadline) {
+          sDl = deadlineUrgent ? 'urgent' : 'done';
+          if (deadlinePending) {
+            sDlSub = '期限待法务核实';
+          } else if (typeof d.time_deadline_info.remaining_days === 'number') {
+            const rem = d.time_deadline_info.remaining_days;
+            const dlDate = d.time_deadline_info.legal_deadline || '';
+            sDlSub = rem < 0 ? `${dlDate} · 已逾期${Math.abs(rem)}天` : `${dlDate} · 剩 ${rem} 天`;
+          } else {
+            sDlSub = '已核验法定时限';
+          }
+        } else if (isRunning && hasIngest) {
+          sDl = 'active';
+          sDlSub = '并行核算截止日…';
+        }
+
+        let s4 = 'wait';
+        let s4Sub = '法务唯一出件闸门';
+        if (d.human_decision && !inApproval && !(isRunning && hasFeedback && !hasReport)) {
+          s4 = 'done';
+          s4Sub = `第 ${roundNo} 轮已签认`;
+        } else if (inApproval) {
+          s4 = 'paused';
+          s4Sub = roundNo > 1 ? `第 ${roundNo} 轮待法务复审` : '待法务审批签认';
+        } else if (isDone && !hasCard) {
+          s4 = 'skipped';
+          s4Sub = '无须审批已结案';
+        } else if (hasCard && isRunning) {
+          s4 = 'active';
+          s4Sub = '正在汇总审批卷宗…';
+        }
+
+        let s5 = 'wait';
+        let s5Sub = '草案 / 监控报告 / 归档';
+        if (hasDelivery) {
+          s5 = 'done';
+          s5Sub = d.delivery.title || '已签发内部文书';
+        } else if (isDone) {
+          s5 = 'done';
+          s5Sub = '已完成归档留痕';
+        }
+
+        const s2Sub = inConfirm
+          ? '存在分歧，待快审拍板'
+          : (hasTriage ? `初筛结论：${CATEGORY_META[d.triage_category]?.short || '已分类'}` : (s2 === 'active' ? '正在四维近似比对…' : '自动识别近似风险'));
+
+        // 画布顶部状态胶囊（纯法务语言）
+        const overallBadge = isRunning
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigoInk-50 text-indigoInk-700 border border-indigoInk-200"><span class="w-1.5 h-1.5 rounded-full bg-indigoInk-700 animate-ping"></span>系统正在自动办理中</span>`
+          : inConfirm
+            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-ochre-50 text-ochre-800 border border-ochre-200">暂停于初筛环节 · 待法务快审</span>`
+            : inApproval
+              ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cinnabar-50 text-cinnabar-700 border border-cinnabar-200">暂停于出件闸门 · 待法务签认</span>`
+              : isDone
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pine-50 text-pine-700 border border-pine-200">全流程已办结归档</span>`
+                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-paper-200 text-ink-700">等待启动</span>`;
+
+        // 节点配色映射（严格贴合宣纸墨韵）
+        const nodePalette = (st) => ({
+          done: { fill: '#FFFFFF', stroke: '#B6D0BF', title: '#181715', sub: '#1F5C3A', badgeBg: '#1F5C3A', badgeIcon: 'check', dash: '' },
+          active: { fill: '#F4F8FC', stroke: '#254E70', title: '#181715', sub: '#254E70', badgeBg: '#254E70', badgeIcon: 'pulse', dash: '' },
+          paused: { fill: '#FEFBF2', stroke: '#C68A2B', title: '#181715', sub: '#9A6314', badgeBg: '#B87A1E', badgeIcon: 'pause', dash: '' },
+          urgent: { fill: '#FDF4F3', stroke: '#B53835', title: '#7D1F1D', sub: '#B53835', badgeBg: '#B53835', badgeIcon: 'clock', dash: '' },
+          skipped: { fill: '#F7F4EE', stroke: '#CFC7BA', title: '#767067', sub: '#9B9489', badgeBg: '#B8AFA0', badgeIcon: 'skip', dash: '4 3' },
+          wait: { fill: '#FCFBF8', stroke: '#DCD5C8', title: '#767067', sub: '#9B9489', badgeBg: '#D5CEC2', badgeIcon: 'dot', dash: '4 3' },
+        })[st];
+
+        const drawNode = ({ x, y, w, h, title, sub, state, kind }) => {
+          const p = nodePalette(state);
+          const cx = x + 22;
+          const cy = y + h / 2;
+          let iconSvg = '';
+          if (p.badgeIcon === 'check') {
+            iconSvg = `<circle cx="${cx}" cy="${cy}" r="9" fill="${p.badgeBg}"/><path d="M ${cx - 3.5} ${cy} L ${cx - 1} ${cy + 2.8} L ${cx + 4} ${cy - 2.8}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+          } else if (p.badgeIcon === 'pulse') {
+            iconSvg = `<circle cx="${cx}" cy="${cy}" r="8" fill="${p.badgeBg}" opacity="0.22" class="pulse-circle"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="${p.badgeBg}"/>`;
+          } else if (p.badgeIcon === 'pause') {
+            iconSvg = `<circle cx="${cx}" cy="${cy}" r="9" fill="${p.badgeBg}"/><path d="M ${cx - 2.5} ${cy - 3.5} V ${cy + 3.5} M ${cx + 2.5} ${cy - 3.5} V ${cy + 3.5}" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>`;
+          } else if (p.badgeIcon === 'clock') {
+            iconSvg = `<circle cx="${cx}" cy="${cy}" r="9" fill="${p.badgeBg}"/><path d="M ${cx} ${cy - 4} V ${cy} L ${cx + 2.8} ${cy + 1.8}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+          } else {
+            iconSvg = `<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="${p.badgeBg}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="2" fill="${p.badgeBg}"/>`;
+          }
+
+          return `
+            <g class="${state === 'active' ? 'node-breathing' : ''}">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"
+                fill="${p.fill}" stroke="${p.stroke}" stroke-width="${state === 'active' || state === 'urgent' || state === 'paused' ? '1.6' : '1.1'}"
+                ${p.dash ? `stroke-dasharray="${p.dash}"` : ''} />
+              ${iconSvg}
+              <text x="${x + 39}" y="${y + 27}" font-size="12.5" font-weight="600" fill="${p.title}" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">${esc(title)}</text>
+              <text x="${x + 39}" y="${y + 46}" font-size="10.8" fill="${p.sub}" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">${esc(sub.length > 15 ? sub.slice(0, 15) + '…' : sub)}</text>
+            </g>`;
+        };
+
+        // 连线状态颜色
+        const edgeColor = (active, done, urgent = false) => {
+          if (urgent) return { c: '#B53835', m: 'arrow-red', cls: active ? 'edge-flowing' : '' };
+          if (active) return { c: '#254E70', m: 'arrow-blue', cls: 'edge-flowing' };
+          if (done) return { c: '#8BA693', m: 'arrow-green', cls: '' };
+          return { c: '#CEC6B8', m: 'arrow-gray', cls: '' };
+        };
+
+        const e12 = edgeColor(s2 === 'active', s1 === 'done' && s2 !== 'wait');
+        const e1d = edgeColor(sDl === 'active', s1 === 'done' && sDl !== 'wait', sDl === 'urgent');
+        const e23 = edgeColor(s3 === 'active', s2 === 'done' && s3 !== 'wait');
+        const e34 = edgeColor(s4 === 'active' && s3 === 'done', (s3 === 'done' || s3 === 'skipped') && s4 !== 'wait');
+        const ed4 = edgeColor(false, sDl !== 'wait' && s4 !== 'wait', sDl === 'urgent');
+        const e45 = edgeColor(false, s5 === 'done');
+        const loopActive = hasFeedback || (isRunning && hasFeedback && !hasReport);
+        const loopColor = loopActive ? '#9A6314' : '#CFC7BA';
+
+        return `
+          <section class="bg-paper-50 rounded-2xl border border-paper-300 shadow-dossier overflow-hidden">
+            <div class="px-5 py-3 border-b border-paper-300 bg-paper-50 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-serif text-[13.5px] font-bold text-ink-950 tracking-wide">双轨办案进度图</h3>
+                <span class="text-[11px] text-ink-400">上轨负责近似筛查与取证 · 下轨独立监控法定异议期</span>
+              </div>
+              ${overallBadge}
+            </div>
+
+            <div class="canvas-dot-grid px-3 py-3 overflow-x-auto">
+              <svg viewBox="0 0 960 250" class="w-full min-w-[760px] h-auto block select-none">
+                <defs>
+                  <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8 z" fill="#CEC6B8"/>
+                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8 z" fill="#8BA693"/>
+                  </marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8 z" fill="#254E70"/>
+                  </marker>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8 z" fill="#B53835"/>
+                  </marker>
+                  <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 2 L 8 5 L 1 8 z" fill="#9A6314"/>
+                  </marker>
+                </defs>
+
+                <!-- 1 → 2 上轨分叉 -->
+                <path d="M 162 138 C 190 138, 190 80, 218 80" fill="none" stroke="${e12.c}" stroke-width="1.6" class="${e12.cls}" marker-end="url(#${e12.m})"/>
+                <!-- 1 → 并行期限 下轨分叉 -->
+                <path d="M 162 138 C 192 138, 192 198, 294 198" fill="none" stroke="${e1d.c}" stroke-width="1.6" class="${e1d.cls}" marker-end="url(#${e1d.m})"/>
+                <!-- 2 → 3 -->
+                <path d="M 372 80 L 414 80" fill="none" stroke="${e23.c}" stroke-width="1.6" class="${e23.cls}" marker-end="url(#${e23.m})"/>
+                <!-- 3 → 4 合流 -->
+                <path d="M 588 80 C 614 80, 614 138, 640 138" fill="none" stroke="${e34.c}" stroke-width="1.6" class="${e34.cls}" marker-end="url(#${e34.m})"/>
+                <!-- 并行期限 → 4 合流 -->
+                <path d="M 516 198 C 606 198, 606 138, 640 138" fill="none" stroke="${ed4.c}" stroke-width="1.6" class="${ed4.cls}" marker-end="url(#${ed4.m})"/>
+                <!-- 4 → 5 -->
+                <path d="M 790 138 L 822 138" fill="none" stroke="${e45.c}" stroke-width="1.6" class="${e45.cls}" marker-end="url(#${e45.m})"/>
+
+                <!-- 法务退回补充取证回环线（4 → 3） -->
+                <path d="M 715 106 L 715 24 Q 715 16, 705 16 L 511 16 Q 501 16, 501 24 L 501 47"
+                  fill="none" stroke="${loopColor}" stroke-width="${loopActive ? '1.6' : '1.2'}"
+                  stroke-dasharray="4 4" class="${isRunning && hasFeedback && !hasReport ? 'edge-flowing' : ''}"
+                  marker-end="url(#${loopActive ? 'arrow-ochre' : 'arrow-gray'})"/>
+                <rect x="556" y="6" width="${hasFeedback ? '118' : '94'}" height="20" rx="10"
+                  fill="${loopActive ? '#FCF8EE' : '#FAF8F3'}" stroke="${loopActive ? '#E8D29F' : '#E3DDD2'}" stroke-width="1"/>
+                <text x="${hasFeedback ? '615' : '603'}" y="19.5" text-anchor="middle" font-size="10.5"
+                  font-weight="${loopActive ? '600' : '500'}" fill="${loopActive ? '#9A6314' : '#8C857A'}"
+                  font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+                  ${hasFeedback ? `退回补充取证 · ${d.feedback_history.length}次` : '退回补充取证'}
+                </text>
+
+                <!-- 5 大法务节点 + 并行核期节点 -->
+                ${drawNode({ x: 14, y: 106, w: 148, h: 64, title: '1. 公告核验入库', sub: hasIngest ? '已核对去重入卷' : '等待公告入库', state: s1 })}
+                ${drawNode({ x: 220, y: 48, w: 152, h: 64, title: '2. 近似风险初筛', sub: s2Sub, state: s2 })}
+                ${drawNode({ x: 416, y: 48, w: 172, h: 64, title: '3. 证据检索与比对', sub: s3Sub, state: s3 })}
+                ${drawNode({ x: 296, y: 166, w: 220, h: 64, title: '异议期限核算（并行）', sub: sDlSub, state: sDl })}
+                ${drawNode({ x: 642, y: 106, w: 148, h: 64, title: '4. 法务审批签认', sub: s4Sub, state: s4 })}
+                ${drawNode({ x: 824, y: 106, w: 124, h: 64, title: '5. 文书与归档', sub: s5Sub, state: s5 })}
+              </svg>
+            </div>
+          </section>`;
+      }
+
+      // ================= 圆形朱砂法务印章 SVG =================
+      function renderSealSvg(topText = '绝不自动申报', bottomText = '法务唯一闸门', isSigned = false) {
+        const stroke = isSigned ? '#1F5C3A' : '#B53835';
+        const fill = isSigned ? 'rgba(242, 247, 244, 0.92)' : 'rgba(253, 243, 242, 0.88)';
+        const centerLabel = isSigned ? '已签认' : '法务核准';
+        return `
+          <svg viewBox="0 0 110 110" class="w-[74px] h-[74px] select-none pointer-events-none" style="transform: rotate(-11deg);">
+            <circle cx="55" cy="55" r="50" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+            <circle cx="55" cy="55" r="44" fill="none" stroke="${stroke}" stroke-width="0.9" stroke-dasharray="2 2"/>
+            <path id="seal-arc-top-${isSigned ? 's' : 'g'}" d="M 19 55 A 36 36 0 0 1 91 55" fill="none"/>
+            <path id="seal-arc-bot-${isSigned ? 's' : 'g'}" d="M 91 55 A 36 36 0 0 1 19 55" fill="none"/>
+            <text fill="${stroke}" font-size="9.5" font-weight="700" letter-spacing="1.6" font-family="'STZhongsong','Songti SC','SimSun',serif">
+              <textPath href="#seal-arc-top-${isSigned ? 's' : 'g'}" startOffset="50%" text-anchor="middle">${topText}</textPath>
+            </text>
+            <text fill="${stroke}" font-size="9" font-weight="600" letter-spacing="1.2" font-family="'STZhongsong','Songti SC','SimSun',serif">
+              <textPath href="#seal-arc-bot-${isSigned ? 's' : 'g'}" startOffset="50%" text-anchor="middle">${bottomText}</textPath>
+            </text>
+            <line x1="28" y1="55" x2="82" y2="55" stroke="${stroke}" stroke-width="0.6" opacity="0.4"/>
+            <text x="55" y="59" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700" letter-spacing="1" font-family="'STZhongsong','Songti SC','SimSun',serif">${centerLabel}</text>
+          </svg>`;
+      }
+
+      // ================= 标样视觉对决卡 + 并行时限仪表 =================
+      function renderSpecimenAndDeadline(d) {
+        const td = d.trademark_data || {};
+        const info = d.time_deadline_info;
+        const name = td.name || '未命名公告';
+        const nameSizeCls = name.length > 10 ? 'text-2xl sm:text-3xl' : name.length > 6 ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-[46px]';
+        const urgent = Boolean(info?.needs_attention);
+        const isPending = info && info.status !== 'verified';
+        const goodsText = Array.isArray(td.goods_services) ? td.goods_services.join('；') : (td.goods_services || '（公告仅载明尼斯大类编号，具体核定项待核查）');
+
+        let deadlineMain = `<div class="font-serif text-xl font-bold text-ink-500 mt-3">等待核算异议期…</div>`;
+        if (isPending) {
+          deadlineMain = `<div class="font-serif text-2xl font-bold text-cinnabar-700 mt-2">期限待人工核实</div>`;
+        } else if (info && typeof info.remaining_days === 'number') {
+          const past = info.remaining_days < 0;
+          deadlineMain = `
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="font-serif text-[40px] leading-none font-bold tabular-nums ${urgent ? 'text-cinnabar-700' : 'text-ink-950'}">${Math.abs(info.remaining_days)}</span>
+              <span class="text-sm font-medium ${urgent ? 'text-cinnabar-700' : 'text-ink-700'}">天 ${past ? '（已逾期）' : ''}</span>
+            </div>`;
+        }
+
+        return `
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- 左侧：标样视觉展牌 -->
+            <div class="lg:col-span-7 bg-paper-50 rounded-2xl border border-paper-300 shadow-dossier p-5 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-paper-200">
+                <div class="flex items-center gap-2 text-xs text-ink-500">
+                  <span class="font-serif font-bold text-ink-950 text-[13px]">目标商标公告</span>
+                  <span>·</span>
+                  <span class="font-mono text-ink-700">#${esc(td.application_number || '-')}</span>
+                  ${td.nice_class ? `<span class="px-1.5 py-0.5 rounded bg-paper-200 text-ink-900 font-medium text-[11px]">第 ${esc(td.nice_class)} 类</span>` : ''}
+                  ${td.issue ? `<span>${esc(td.issue)}</span>` : ''}
+                </div>
+                ${td.application_number ? `
+                  <button type="button" data-source-id="ANN-${esc(td.application_number)}"
+                    class="evidence-pill text-[11px] font-medium text-indigoInk-700 hover:underline cursor-pointer">
+                    调阅公告原件 →
+                  </button>` : ''}
+              </div>
+
+              <!-- 画廊标样框 -->
+              <div class="specimen-frame my-4 py-7 px-6 rounded-xl border border-paper-300/90 flex flex-col items-center justify-center text-center">
+                <span class="specimen-corner top-2 left-2 border-t border-l"></span>
+                <span class="specimen-corner top-2 right-2 border-t border-r"></span>
+                <span class="specimen-corner bottom-2 left-2 border-b border-l"></span>
+                <span class="specimen-corner bottom-2 right-2 border-b border-r"></span>
+                <div class="font-serif ${nameSizeCls} font-bold tracking-[0.14em] text-ink-950 leading-tight break-all">${esc(name)}</div>
+                <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] text-ink-500">
+                  <span>申请人：${esc(td.applicant || '公告未载明')}</span>
+                  <span>·</span>
+                  <span>${esc(td.procedure || '初步审定公告')}</span>
+                  ${td.published_on ? `<span>·</span><span class="font-mono">公告日 ${esc(td.published_on)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="text-xs text-ink-700 leading-relaxed flex items-start gap-2">
+                <span class="shrink-0 text-[11px] text-ink-400 mt-0.5">核定项目：</span>
+                <span class="line-clamp-2" title="${esc(goodsText)}">${esc(goodsText)}</span>
+              </div>
+            </div>
+
+            <!-- 右侧：法定异议期仪表卡 + 朱砂防越权印章 -->
+            <div class="lg:col-span-5 relative rounded-2xl border shadow-dossier p-5 flex flex-col justify-between ${urgent ? 'bg-cinnabar-50/55 border-cinnabar-200' : 'bg-paper-50 border-paper-300'}">
+              <!-- 右上角印章 -->
+              <div class="absolute -top-3.5 -right-2.5 z-10">
+                ${renderSealSvg('绝不自动申报', '法务唯一闸门', Boolean(d.delivery))}
+              </div>
+
+              <div>
+                <div class="flex items-center gap-2 pr-14">
+                  <span class="text-xs font-medium ${urgent ? 'text-cinnabar-700' : 'text-ink-500'}">距法定异议截止</span>
+                  ${info ? (urgent
+                    ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-cinnabar-600 text-paper-50">高优预警</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10.5px] font-medium bg-pine-50 text-pine-700 border border-pine-200">时限充裕</span>`) : ''}
+                </div>
+                ${deadlineMain}
+                ${info?.reason ? `<p class="mt-2 text-xs text-cinnabar-700 leading-relaxed pr-10">${esc(info.reason)}</p>` : ''}
+              </div>
+
+              ${info && !isPending ? `
+                <div class="mt-4 pt-3.5 border-t ${urgent ? 'border-cinnabar-200/80' : 'border-paper-200'} space-y-2 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="text-ink-500">法定截止日</span>
+                    <span class="font-mono font-semibold text-ink-950 tabular-nums">${esc(info.legal_deadline || '-')}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-ink-500">内部决策日</span>
+                    <span class="font-mono font-semibold text-ink-950 tabular-nums">${esc(info.internal_decision_date || '-')}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-ink-500">剩余可用工时</span>
+                    <span class="font-mono font-semibold tabular-nums ${info.remaining_work_hours <= 0 ? 'text-cinnabar-700' : 'text-ink-950'}">${esc(info.remaining_work_hours ?? '-')} h</span>
+                  </div>
+                  ${info.rule_basis ? `<div class="pt-1.5 text-[11px] text-ink-400 truncate" title="${esc(info.rule_basis)}">核期依据：${esc(info.rule_basis)}</div>` : ''}
+                </div>` : `
+                <div class="mt-4 pt-3 border-t border-paper-200 text-[11px] text-ink-500">
+                  核期依据：未匹配唯一有效日期或日历规则时，系统自动升级提醒法务人工复核。
+                </div>`}
+            </div>
+          </section>`;
+      }
+
+      // ================= 引用档案胶囊 =================
+      function renderCitationPills(refs) {
+        if (!refs || !refs.length) return '';
+        return `<div class="mt-2 flex flex-wrap gap-1.5">
+          ${refs.map((r) => `
+            <button type="button" data-source-id="${esc(r.source_id)}"
+              class="evidence-pill inline-flex items-center gap-1 px-2 py-0.5 rounded bg-paper-100 hover:bg-indigoInk-50 text-ink-700 hover:text-indigoInk-700 border border-paper-300 hover:border-indigoInk-200 text-[11px] font-mono transition-colors cursor-pointer"
+              title="点击调阅原始档案：${esc(r.locator)}">
+              <span>${esc(r.source_id)}</span>
+              <span class="font-sans text-ink-400">· ${esc(r.locator)}</span>
+            </button>`).join('')}
+        </div>`;
+      }
+
+      // ================= 已签认交付物精装卡片 =================
+      function renderDeliveryCard(delivery, decision) {
+        if (!delivery) return '';
+        const isDraft = delivery.kind === 'opposition_draft';
+        const isMonitor = delivery.kind === 'monitoring_report';
+        return `
+          <section class="bg-paper-50 rounded-2xl border-2 border-pine-200 shadow-dossier overflow-hidden">
+            <div class="px-6 py-4 bg-pine-50/75 border-b border-pine-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-pine-700 text-paper-50">已签发交付</span>
+                  <h3 class="font-serif text-[15px] font-bold text-pine-800">${esc(delivery.title || '最终交付文书')}</h3>
+                </div>
+                <p class="text-xs text-pine-800/80 mt-1">
+                  签认法务：${esc(delivery.reviewer || '-')} · 接收方：${esc(delivery.recipient || '-')} · 当前状态：${esc(delivery.status || '-')}
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-copy-delivery" class="px-3 py-1.5 rounded-lg bg-paper-50 hover:bg-pine-50 border border-pine-200 text-pine-800 text-xs font-medium cursor-pointer">
+                  复制文书正文
+                </button>
+                <button type="button" id="btn-export-delivery" class="px-3.5 py-1.5 rounded-lg bg-pine-700 hover:bg-pine-800 text-paper-50 text-xs font-medium cursor-pointer">
+                  导出文书 (.md)
+                </button>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-3.5 text-xs text-ink-700 leading-relaxed">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-paper-100 rounded-xl p-3.5 border border-paper-300/80">
+                <div><span class="text-ink-400 block text-[11px]">审批轮次</span><span class="font-semibold text-ink-950">第 ${esc(delivery.approval_round || 1)} 轮</span></div>
+                <div><span class="text-ink-400 block text-[11px]">处置去向</span><span class="font-semibold text-ink-950">${esc(delivery.title || delivery.kind)}</span></div>
+                ${isMonitor ? `<div><span class="text-ink-400 block text-[11px]">下次复查日</span><span class="font-mono font-semibold text-ochre-700">${esc(delivery.review_on || '-')}</span></div>` : ''}
+                ${delivery.signed_revision ? `<div class="col-span-2"><span class="text-ink-400 block text-[11px]">签认卷宗指纹</span><span class="font-mono text-[11px] text-ink-500">${esc(delivery.signed_revision.slice(0, 22))}…</span></div>` : ''}
+              </div>
+              ${delivery.reason ? `<div><span class="font-semibold text-ink-950">法务签认意见：</span>${esc(delivery.reason)}</div>` : ''}
+              ${delivery.edits ? `<div class="p-3 rounded-lg bg-ochre-50 border border-ochre-200 text-ink-900"><span class="font-semibold">法务修订补充：</span>${esc(delivery.edits)}</div>` : ''}
+              ${isDraft && Array.isArray(delivery.evidence_directory) && delivery.evidence_directory.length ? `
+                <div>
+                  <div class="font-semibold text-ink-950 mb-1.5">引证证据目录（共 ${delivery.evidence_directory.length} 项）</div>
+                  ${renderCitationPills(delivery.evidence_directory)}
+                </div>` : ''}
+            </div>
+          </section>`;
+      }
+
+      // ================= 主审阅卷宗工作台 =================
+      function renderEmptyWorkbench() {
+        appState.lastBodySignature = 'EMPTY';
+        appState.lastGateSignature = null;
+        document.getElementById('gate-bar-wrap').classList.add('hidden');
+        document.getElementById('case-body').innerHTML = `
+          <div class="mt-8 bg-paper-50 rounded-2xl border border-paper-300 shadow-dossier p-10 text-center max-w-2xl mx-auto">
+            <div class="mx-auto w-fit mb-4">${renderSealSvg('绝不自动申报', '法务唯一闸门', false)}</div>
+            <h2 class="font-serif text-xl font-bold text-ink-950 tracking-wide">商标公告风控卷宗室</h2>
+            <p class="text-xs text-ink-500 mt-2.5 leading-relaxed max-w-lg mx-auto">
+              本系统采用“后台自动研判 + 法务闸门把关”的批处理办案模式。系统自动完成公告核验、近似初筛、异议期限核算与证据链检索，仅在需要法务拍板或签发正式文书时提请审阅。
+            </p>
+            <div class="grid grid-cols-3 gap-3 mt-7 text-left">
+              <div class="p-3.5 rounded-xl bg-paper-100 border border-paper-300/80">
+                <div class="font-serif text-xs font-bold text-ink-950">双轨并行防漏期</div>
+                <div class="text-[11px] text-ink-500 mt-1">独立核算异议截止日，临期直接标红预警</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper-100 border border-paper-300/80">
+                <div class="font-serif text-xs font-bold text-ink-950">每句结论可溯源</div>
+                <div class="text-[11px] text-ink-500 mt-1">点击档案编号即调阅原始公告与权利台账</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper-100 border border-paper-300/80">
+                <div class="font-serif text-xs font-bold text-ink-950">支持退回补证</div>
+                <div class="text-[11px] text-ink-500 mt-1">法务可批注漏查事项，驱动新一轮补充取证</div>
+              </div>
+            </div>
+            <div class="mt-7 flex items-center justify-center gap-3">
+              <button id="btn-empty-sim" class="px-5 py-2.5 rounded-xl bg-ink-950 hover:bg-ink-900 text-paper-50 text-xs font-medium cursor-pointer">
+                随机抽取一条公告开始演示
+              </button>
+              <button id="btn-empty-custom" class="px-5 py-2.5 rounded-xl bg-paper-50 hover:bg-paper-200 border border-paper-300 text-ink-900 text-xs font-medium cursor-pointer">
+                录入自定义公告
+              </button>
+            </div>
+          </div>`;
+        document.getElementById('btn-empty-sim')?.addEventListener('click', () => triggerSimulate());
+        document.getElementById('btn-empty-custom')?.addEventListener('click', openCustomModal);
+      }
+
+      function renderWorkbench(d) {
+        const bodySig = JSON.stringify({
+          id: d.thread_id, status: d.status, triage: d.triage_result, override: d.manual_override,
+          deadline: d.time_deadline_info, report: d.analysis_report, disposition: d.triage_disposition,
+          decision: d.human_decision, delivery: d.delivery, feedback: d.feedback_history,
+          next: d.next_nodes, err: d.error_message, interruptId: d.interrupt?.id,
+        });
+
+        if (appState.lastBodySignature !== bodySig) {
+          appState.lastBodySignature = bodySig;
+          const cat = CATEGORY_META[d.triage_category];
+          const report = d.analysis_report;
+
+          let html = `<div class="space-y-5">`;
+
+          // 顶行卷宗摘要抬头
+          html += `
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="font-serif text-lg font-bold text-ink-950 tracking-wide">主审阅卷宗工作台</h2>
+                ${cat ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${cat.badge}">${cat.label}</span>` : ''}
+                ${d.triage_result?.confidence != null ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-paper-50 border border-paper-300 text-ink-500 tabular-nums">初筛把握度 ${(d.triage_result.confidence * 100).toFixed(0)}%</span>` : ''}
+                ${d.manual_override ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-ochre-100 text-ochre-800">法务已快审定级</span>` : ''}
+              </div>
+              <div class="flex items-center gap-3 text-xs text-ink-500">
+                ${d.approval_round ? `<span>审阅轮次：<strong class="text-ink-950">第 ${esc(d.approval_round)} 轮</strong></span>` : ''}
+                <span class="font-mono text-[11px] text-ink-400">卷宗号 ${esc(d.thread_id.slice(0, 10))}</span>
+              </div>
+            </div>`;
+
+          if (d.error_message) {
+            html += `
+              <div class="rounded-xl bg-cinnabar-50 border border-cinnabar-200 px-4 py-3 text-xs text-cinnabar-800 flex items-center gap-2.5">
+                <span class="font-semibold">办理中断：</span><span>${esc(d.error_message)}</span>
+              </div>`;
+          }
+
+          // 1. 纸墨版「双轨办案进度图」
+          html += renderWorkflowCanvas(d);
+
+          // 2. 标样视觉对决卡 + 法定时限仪表
+          html += renderSpecimenAndDeadline(d);
+
+          // 3. 退回补充取证批注轴
+          if (d.feedback_history && d.feedback_history.length > 0) {
+            html += `
+              <section class="bg-ochre-50/80 rounded-2xl border border-ochre-200 px-5 py-4">
+                <div class="font-serif text-xs font-bold text-ochre-800 mb-2.5">法务退回补充取证批注记录</div>
+                <div class="space-y-2">
+                  ${d.feedback_history.map((f) => `
+                    <div class="bg-paper-50 rounded-lg px-3.5 py-2 border border-ochre-200/70 text-xs flex items-start gap-2.5">
+                      <span class="shrink-0 px-1.5 py-0.5 rounded bg-ochre-100 text-ochre-800 font-mono text-[10.5px] font-semibold">第${esc(f.approval_round)}轮</span>
+                      <span class="text-ink-900 leading-relaxed">${esc(f.comment)}</span>
+                    </div>`).join('')}
+                </div>
+              </section>`;
+          }
+
+          // 4. 正式交付文书（已签认后展示）
+          if (d.delivery) {
+            html += renderDeliveryCard(d.delivery, d.human_decision);
+          }
+
+          // 5. 后台办理中提示卡
+          if (d.status === 'running') {
+            html += `
+              <section class="bg-paper-50 rounded-2xl border border-indigoInk-200 shadow-dossier p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-indigoInk-50 border border-indigoInk-200 text-indigoInk-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-sm font-bold text-ink-950">系统正在自动检索档案并起草比对报告…</h3>
+                    <p class="text-xs text-ink-500 mt-0.5">正在核对企业自有在先权利台账、外部注册记录与内部案卷，并逐条校验出处坐标（通常需 15–60 秒）</p>
+                  </div>
+                </div>
+                <div class="mt-4 space-y-2">
+                  <div class="h-3 rounded shimmer-warm w-3/4"></div>
+                  <div class="h-3 rounded shimmer-warm w-full"></div>
+                </div>
+              </section>`;
+          }
+
+          // 6. 杂志双栏法理分析卷宗（方案 B 精髓）
+          if (report) {
+            html += `
+              <section class="bg-paper-50 rounded-2xl border border-paper-300 shadow-dossier overflow-hidden">
+                <!-- 顶部综合结论 -->
+                <div class="px-6 py-5 bg-ink-950 text-paper-50">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="font-serif text-xs font-bold tracking-widest text-ochre-200">综合法理研判结论</span>
+                    <span class="text-[11px] text-ink-400">点击下方任意档案编号可调阅原始依据</span>
+                  </div>
+                  <p class="text-[13.5px] leading-relaxed text-paper-100">${esc(report.conclusion)}</p>
+                </div>
+
+                <!-- 编辑部双栏对照：一、支持异议因素 | 二、不利因素与对手抗辩 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-paper-300">
+                  <div class="p-6">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-paper-200">
+                      <h3 class="font-serif text-[14.5px] font-bold text-ink-950 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-pine-700"></span>一、支持异议因素
+                      </h3>
+                      <span class="text-[11px] font-mono text-pine-700">${(report.supporting_factors || []).length} 条</span>
+                    </div>
+                    <div class="space-y-4">
+                      ${(report.supporting_factors && report.supporting_factors.length)
+                        ? report.supporting_factors.map((f, i) => `
+                            <div class="text-xs leading-relaxed text-ink-900">
+                              <div class="flex items-start gap-2">
+                                <span class="font-mono font-semibold text-pine-700 shrink-0">${i + 1}.</span>
+                                <div class="min-w-0 flex-1">
+                                  <p>${esc(f.statement)}</p>
+                                  ${renderCitationPills(f.references)}
+                                </div>
+                              </div>
+                            </div>`).join('')
+                        : `<div class="py-6 text-center text-xs text-ink-400">本轮未检索到支持异议的已核证因素</div>`}
+                    </div>
+                  </div>
+
+                  <div class="p-6">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-paper-200">
+                      <h3 class="font-serif text-[14.5px] font-bold text-ink-950 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-ochre-700"></span>二、不利因素与对手抗辩
+                      </h3>
+                      <span class="text-[11px] font-mono text-ochre-700">${(report.adverse_factors || []).length} 条</span>
+                    </div>
+                    <div class="space-y-4">
+                      ${(report.adverse_factors && report.adverse_factors.length)
+                        ? report.adverse_factors.map((f, i) => `
+                            <div class="text-xs leading-relaxed text-ink-900">
+                              <div class="flex items-start gap-2">
+                                <span class="font-mono font-semibold text-ochre-700 shrink-0">${i + 1}.</span>
+                                <div class="min-w-0 flex-1">
+                                  <p>${esc(f.statement)}</p>
+                                  ${renderCitationPills(f.references)}
+                                </div>
+                              </div>
+                            </div>`).join('')
+                        : `<div class="py-6 text-center text-xs text-ink-400">暂无已查证的不利抗辩因素</div>`}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 底部通栏：三、证据缺口与补证清单 -->
+                <div class="p-6 border-t border-paper-300 bg-paper-100/50">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif text-[14.5px] font-bold text-ink-950">三、证据缺口与补证清单</h3>
+                    <span class="text-[11px] font-mono text-ink-500">${(report.evidence_gaps || []).length} 项待核</span>
+                  </div>
+                  ${(report.evidence_gaps && report.evidence_gaps.length)
+                    ? `<ul class="space-y-2">
+                        ${report.evidence_gaps.map((g) => `
+                          <li class="flex items-start gap-2.5 text-xs text-ink-700 leading-relaxed">
+                            <span class="mt-0.5 w-3.5 h-3.5 rounded-[3px] border border-ink-400/70 bg-paper-50 shrink-0"></span>
+                            <span>${esc(g)}</span>
+                          </li>`).join('')}
+                      </ul>`
+                    : `<div class="text-xs text-ink-400">暂无待补充证据缺口</div>`}
+                </div>
+              </section>`;
+          } else if (d.triage_disposition) {
+            const disp = d.triage_disposition;
+            const dCat = CATEGORY_META[disp.category];
+            html += `
+              <section class="bg-paper-50 rounded-2xl border border-paper-300 shadow-dossier p-6">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h3 class="font-serif text-sm font-bold text-ink-950">初筛分流处置留痕</h3>
+                  ${dCat ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${dCat.badge}">${dCat.label}</span>` : ''}
+                </div>
+                <p class="text-xs text-ink-700 leading-relaxed">
+                  本案经近似风险初筛后已登记为 <strong>${esc(dCat?.label || disp.category)}</strong>，未启动深度证据比对。
+                  ${disp.owner ? `已指派由 <strong>${esc(disp.owner)}</strong> 跟踪，设定回看复查日期为 <span class="font-mono font-semibold text-ochre-700">${esc(disp.review_on)}</span>。` : ''}
+                </p>
+              </section>`;
+          }
+
+          html += `</div>`;
+          document.getElementById('case-body').innerHTML = html;
+          document.getElementById('btn-copy-delivery')?.addEventListener('click', () => copyDeliveryMarkdown(d));
+          document.getElementById('btn-export-delivery')?.addEventListener('click', () => exportDeliveryMarkdown(d));
+        }
+
+        renderGateBar(d);
+      }
+
+      // ================= 底部悬浮法务签认指挥条 =================
+      function renderGateBar(d) {
+        const wrapEl = document.getElementById('gate-bar-wrap');
+        const gateEl = document.getElementById('gate-bar');
+        const interrupt = d.interrupt;
+        if (d.status !== 'pending' || !interrupt) {
+          if (appState.lastGateSignature !== 'HIDDEN') {
+            appState.lastGateSignature = 'HIDDEN';
+            wrapEl.classList.add('hidden');
+            gateEl.innerHTML = '';
+          }
+          return;
+        }
+
+        const sig = `${d.thread_id}|${interrupt.id}|${interrupt.type}|${interrupt.value?.revision || ''}`;
+        if (appState.lastGateSignature === sig) return;
+        appState.lastGateSignature = sig;
+        wrapEl.classList.remove('hidden');
+
+        if (interrupt.type === 'confirm_triage') {
+          const suggested = d.triage_result?.category || 'monitor';
+          gateEl.innerHTML = `
+            <div class="px-5 py-3.5">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-ochre-100 text-ochre-800">初筛快审拍板</span>
+                <span class="text-xs text-ink-500">系统对当前商标近似边界把握不足，请法务直接定级分流：</span>
+              </div>
+              <form id="triage-gate-form" class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center bg-paper-200/80 p-1 rounded-xl border border-paper-300">
+                  ${[
+                    { v: 'ignore', t: '忽略留痕' },
+                    { v: 'monitor', t: '设为监控' },
+                    { v: 'deep_analysis', t: '升级深度取证' },
+                  ].map((opt) => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="category" value="${opt.v}" ${opt.v === suggested ? 'checked' : ''} class="peer sr-only" />
+                      <span class="block px-3 py-1 rounded-lg text-xs font-medium text-ink-700 peer-checked:bg-paper-50 peer-checked:text-ink-950 peer-checked:shadow-sm transition-all">${opt.t}</span>
+                    </label>`).join('')}
+                </div>
+                <input name="reason" type="text" placeholder="法务快审说明（可选）…"
+                  class="flex-1 min-w-[200px] px-3 py-1.5 text-xs bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700" />
+                <button type="submit" class="px-5 py-2 rounded-xl bg-ink-950 hover:bg-ink-900 text-paper-50 text-xs font-semibold cursor-pointer">
+                  确认定级
+                </button>
+              </form>
+            </div>`;
+
+          document.getElementById('triage-gate-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            await submitDecision(d.thread_id, {
+              category: fd.get('category'),
+              reason: (fd.get('reason') || '').trim(),
+            });
+          });
+          return;
+        }
+
+        const card = interrupt.value?.card || d.approval_card || {};
+        const revision = interrupt.value?.revision || '';
+        const deadlineInfo = card.time_deadline_info || d.time_deadline_info || {};
+        const isPastDeadline = typeof deadlineInfo.remaining_days === 'number' && deadlineInfo.remaining_days < 0;
+        const defaultDisposition = d.triage_category === 'deep_analysis'
+          ? 'opposition_draft'
+          : d.triage_category === 'monitor'
+            ? 'monitoring_report'
+            : 'archive';
+
+        gateEl.innerHTML = `
+          <div class="px-5 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-xs font-bold text-ink-950">法务签认闸门 · 第 ${esc(card.approval_round || 1)} 轮</span>
+                <span class="text-[11px] text-ink-400">签认后仅生成内部文书，绝不自动对外申报</span>
+              </div>
+              <div class="flex items-center bg-paper-200/80 p-0.5 rounded-lg border border-paper-300 text-xs font-medium">
+                <button type="button" data-mode="approve" class="gate-mode-btn px-3 py-1 rounded-md bg-ink-950 text-paper-50 cursor-pointer">同意并出件</button>
+                <button type="button" data-mode="reanalyze" class="gate-mode-btn px-3 py-1 rounded-md text-ink-700 hover:text-ink-950 cursor-pointer">退回补充取证</button>
+                <button type="button" data-mode="revise" class="gate-mode-btn px-3 py-1 rounded-md text-ink-700 hover:text-ink-950 cursor-pointer">修订重审</button>
+                <button type="button" data-mode="reject" class="gate-mode-btn px-3 py-1 rounded-md text-ink-700 hover:text-ink-950 cursor-pointer">驳回归档</button>
+              </div>
+            </div>
+
+            <form id="approval-gate-form" class="space-y-2">
+              <input type="hidden" name="mode" value="approve" />
+
+              <div data-panel="approve" class="flex flex-wrap items-center gap-2.5">
+                <select name="approve_disposition" class="px-3 py-2 text-xs font-medium bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700 cursor-pointer">
+                  <option value="opposition_draft" ${defaultDisposition === 'opposition_draft' ? 'selected' : ''}>生成：异议申请书（内部草案）</option>
+                  <option value="monitoring_report" ${defaultDisposition === 'monitoring_report' ? 'selected' : ''}>生成：商标监控报告</option>
+                  <option value="archive" ${defaultDisposition === 'archive' ? 'selected' : ''}>结案：案件归档记录</option>
+                </select>
+                <input name="approve_reason" type="text" placeholder="法务批注意见（可选）…"
+                  class="flex-1 min-w-[200px] px-3 py-2 text-xs bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700" />
+                <button type="submit" class="px-5 py-2 rounded-xl bg-ink-950 hover:bg-ink-900 text-paper-50 text-xs font-semibold cursor-pointer">
+                  同意并签发文书
+                </button>
+              </div>
+
+              <div id="deadline-review-wrap" class="${isPastDeadline && defaultDisposition === 'opposition_draft' ? '' : 'hidden'}">
+                <input name="deadline_review" type="text" placeholder="必填：法定期限已过，请填写人工核期说明（如：已确认存在更正公告或仅留存参考）"
+                  class="w-full px-3 py-2 text-xs bg-cinnabar-50 border border-cinnabar-200 rounded-xl text-cinnabar-800 placeholder:text-cinnabar-600/70 focus:bg-white focus:outline-none focus:border-cinnabar-600" />
+              </div>
+
+              <div data-panel="reanalyze" class="hidden flex flex-wrap items-center gap-2.5">
+                <input name="reanalyze_reason" type="text" placeholder="必填：明确指出需要补充检索的事项（如：请排查申请人名下批量抢注记录并补充类似群对比）"
+                  class="flex-1 min-w-[260px] px-3 py-2 text-xs bg-ochre-50/60 border border-ochre-200 rounded-xl focus:bg-white focus:outline-none focus:border-ochre-700" />
+                <button type="submit" class="px-5 py-2 rounded-xl bg-ochre-700 hover:bg-ochre-800 text-paper-50 text-xs font-semibold cursor-pointer">
+                  退回重新取证
+                </button>
+              </div>
+
+              <div data-panel="revise" class="hidden flex flex-wrap items-center gap-2.5">
+                <input name="revise_edits" type="text" placeholder="必填：填写需补充或修订的审批卡内容"
+                  class="flex-1 min-w-[220px] px-3 py-2 text-xs bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700" />
+                <input name="revise_reason" type="text" placeholder="修订说明（可选）"
+                  class="w-44 px-3 py-2 text-xs bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700" />
+                <button type="submit" class="px-5 py-2 rounded-xl bg-indigoInk-700 hover:opacity-90 text-paper-50 text-xs font-semibold cursor-pointer">
+                  保存修订并重审
+                </button>
+              </div>
+
+              <div data-panel="reject" class="hidden flex flex-wrap items-center gap-2.5">
+                <input name="reject_reason" type="text" placeholder="必填：填写驳回并归档结案的法务理由…"
+                  class="flex-1 min-w-[240px] px-3 py-2 text-xs bg-white border border-paper-300 rounded-xl focus:outline-none focus:border-ink-700" />
+                <button type="submit" class="px-5 py-2 rounded-xl bg-cinnabar-700 hover:bg-cinnabar-800 text-paper-50 text-xs font-semibold cursor-pointer">
+                  驳回并归档
+                </button>
+              </div>
+            </form>
+          </div>`;
+
+        const form = document.getElementById('approval-gate-form');
+        const modeInput = form.querySelector('input[name="mode"]');
+        const dispSelect = form.querySelector('select[name="approve_disposition"]');
+        const dlWrap = document.getElementById('deadline-review-wrap');
+
+        const syncDeadlineField = () => {
+          const show = modeInput.value === 'approve' && isPastDeadline && dispSelect.value === 'opposition_draft';
+          dlWrap.classList.toggle('hidden', !show);
+        };
+        dispSelect.addEventListener('change', syncDeadlineField);
+
+        document.querySelectorAll('.gate-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.mode;
+            modeInput.value = mode;
+            document.querySelectorAll('.gate-mode-btn').forEach((b) => {
+              b.className = 'gate-mode-btn px-3 py-1 rounded-md text-ink-700 hover:text-ink-950 cursor-pointer';
+            });
+            const activeTone = {
+              approve: 'bg-ink-950 text-paper-50',
+              reanalyze: 'bg-ochre-700 text-paper-50',
+              revise: 'bg-indigoInk-700 text-paper-50',
+              reject: 'bg-cinnabar-700 text-paper-50',
+            }[mode];
+            btn.className = `gate-mode-btn px-3 py-1 rounded-md cursor-pointer ${activeTone}`;
+            form.querySelectorAll('[data-panel]').forEach((p) => {
+              p.classList.toggle('hidden', p.dataset.panel !== mode);
+            });
+            syncDeadlineField();
+          });
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const mode = modeInput.value;
+          let payload;
+          if (mode === 'approve') {
+            const disposition = dispSelect.value;
+            const deadlineReview = (form.querySelector('input[name="deadline_review"]').value || '').trim();
+            if (isPastDeadline && disposition === 'opposition_draft' && !deadlineReview) {
+              toast('法定期限已过，请先填写人工核期说明', 'error');
+              return;
+            }
+            payload = {
+              action: 'approve', disposition, revision,
+              reason: (form.querySelector('input[name="approve_reason"]').value || '').trim(),
+              edits: '', deadline_review: deadlineReview,
+            };
+          } else if (mode === 'reanalyze') {
+            const reason = (form.querySelector('input[name="reanalyze_reason"]').value || '').trim();
+            if (!reason) { toast('请填写退回补充取证的具体要求', 'error'); return; }
+            payload = { action: 'edit', disposition: 'reanalyze', revision, reason, edits: '', deadline_review: '' };
+          } else if (mode === 'revise') {
+            const edits = (form.querySelector('input[name="revise_edits"]').value || '').trim();
+            if (!edits) { toast('请填写卡片修订内容', 'error'); return; }
+            const reason = (form.querySelector('input[name="revise_reason"]').value || '').trim() || '法务修订卷宗后重审';
+            payload = { action: 'edit', disposition: 'revise', revision, reason, edits, deadline_review: '' };
+          } else {
+            const reason = (form.querySelector('input[name="reject_reason"]').value || '').trim();
+            if (!reason) { toast('请填写驳回归档理由', 'error'); return; }
+            payload = { action: 'reject', disposition: 'archive', revision, reason, edits: '', deadline_review: '' };
+          }
+          await submitDecision(d.thread_id, payload);
+        });
+      }
+
+      // ================= API 写操作 =================
+      async function triggerSimulate(body = null) {
+        const btn = document.getElementById('btn-simulate');
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        try {
+          const selectedAppNo = document.getElementById('announcement-select').value;
+          const payload = body !== null ? body : (selectedAppNo ? { application_number: selectedAppNo } : undefined);
+          const task = await apiFetch('/api/simulate?async_run=true', {
+            method: 'POST',
+            body: payload ? JSON.stringify(payload) : undefined,
+          });
+          toast(`已立卷监测：${task.announcement_name || '新公告'}`, 'success');
+          appState.selectedId = task.thread_id;
+          appState.selectedDetail = task;
+          appState.lastBodySignature = null;
+          appState.lastGateSignature = null;
+          await refreshAll({ silent: true });
+        } catch (err) {
+          toast(`触发失败：${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
+      }
+
+      async function submitDecision(threadId, payload) {
+        if (appState.isSubmittingGate) return;
+        appState.isSubmittingGate = true;
+        try {
+          const updated = await apiFetch(`/api/approve/${encodeURIComponent(threadId)}?async_run=true`, {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          });
+          toast(payload.disposition === 'reanalyze' ? '已退回启动新一轮补充取证' : '法务签认指令已提交', 'success');
+          appState.selectedDetail = updated;
+          appState.lastGateSignature = null;
+          appState.lastBodySignature = null;
+          renderWorkbench(updated);
+          await refreshAll({ silent: true });
+        } catch (err) {
+          toast(`提交失败：${err.message}`, 'error');
+          if (err.status === 409) await refreshAll({ silent: true });
+        } finally {
+          appState.isSubmittingGate = false;
+        }
+      }
+
+      // ================= 原始证据溯源抽屉 =================
+      async function openEvidenceDrawer(sourceId) {
+        if (!appState.selectedId) return;
+        const drawer = document.getElementById('evidence-drawer');
+        const backdrop = document.getElementById('evidence-backdrop');
+        const content = document.getElementById('drawer-content');
+        document.getElementById('drawer-subtitle').textContent = sourceId;
+
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('drawer-closed');
+          drawer.classList.add('drawer-open');
+        });
+        content.innerHTML = `<div class="space-y-3"><div class="h-10 rounded-xl shimmer-warm"></div><div class="h-44 rounded-xl shimmer-warm"></div></div>`;
+
+        try {
+          const ev = await apiFetch(`/api/task/${encodeURIComponent(appState.selectedId)}/evidence/${encodeURIComponent(sourceId)}`);
+          const catMeta = EVIDENCE_CATEGORY_LABELS[ev.category] || { label: ev.category, cls: 'bg-paper-200 text-ink-700 border-paper-300' };
+          content.innerHTML = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${catMeta.cls}">${esc(catMeta.label)}</span>
+                <span class="text-xs text-ink-500">出处定位：${esc(ev.locator)}</span>
+              </div>
+              <div class="rounded-xl border border-paper-300 overflow-hidden bg-white">
+                <dl class="divide-y divide-paper-200">
+                  ${Object.entries(ev.record || {}).map(([k, v]) => `
+                    <div class="px-4 py-3">
+                      <dt class="text-[11px] font-medium text-ink-400">${esc(FIELD_LABELS[k] || k)}</dt>
+                      <dd class="mt-1 text-xs text-ink-950 leading-relaxed break-words ${k.includes('number') || k.includes('id') || k.includes('on') ? 'font-mono' : ''}">
+                        ${esc(typeof v === 'object' && v !== null ? JSON.stringify(v, null, 2) : v)}
+                      </dd>
+                    </div>`).join('')}
+                </dl>
+              </div>
+              <div class="p-3.5 rounded-xl bg-pine-50 border border-pine-200 text-[11px] text-pine-800 leading-relaxed">
+                <strong>档案一致性核验通过：</strong>该条引证坐标（<span class="font-mono">${esc(ev.source_id)}</span>）与本案检索档案完全吻合。
+              </div>
+            </div>`;
+        } catch (err) {
+          content.innerHTML = `<div class="p-4 rounded-xl bg-cinnabar-50 border border-cinnabar-200 text-xs text-cinnabar-800">无法读取引用原文（${esc(err.message)}）</div>`;
+        }
+      }
+
+      function closeEvidenceDrawer() {
+        const drawer = document.getElementById('evidence-drawer');
+        const backdrop = document.getElementById('evidence-backdrop');
+        drawer.classList.remove('drawer-open');
+        drawer.classList.add('drawer-closed');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 200);
+      }
+
+      // ================= 自定义公告预设 =================
+      const PRESETS = {
+        homophone: () => ({
+          name: '七川智行',
+          application_number: `89${Math.floor(100000 + Math.random() * 899999)}`,
+          nice_class: 39,
+          published_on: formatDateOffset(-12),
+          issue: '第1928期',
+          applicant: '某智慧出行科技有限公司',
+          procedure: '初步审定公告',
+          goods_services: '运输；货运；物流运输；网约车出行服务',
+        }),
+        cross_monitor: () => ({
+          name: '栖川宠物粮',
+          application_number: `89${Math.floor(100000 + Math.random() * 899999)}`,
+          nice_class: 31,
+          published_on: formatDateOffset(-10),
+          issue: '第1928期',
+          applicant: '某宠物食品有限公司',
+          procedure: '初步审定公告',
+          goods_services: '宠物食品；猫粮；狗粮；活动物',
+        }),
+        urgent_ignore: () => ({
+          name: '川味老火锅',
+          application_number: `89${Math.floor(100000 + Math.random() * 899999)}`,
+          nice_class: 43,
+          published_on: formatDateOffset(-86),
+          issue: '第1916期',
+          applicant: '某餐饮管理有限公司',
+          procedure: '初步审定公告',
+          goods_services: '餐厅；饭店；自助餐厅',
+        }),
+      };
+
+      function openCustomModal() {
+        const modal = document.getElementById('custom-modal');
+        const form = document.getElementById('custom-form');
+        if (!form.published_on.value) form.published_on.value = formatDateOffset(-10);
+        if (!form.application_number.value) form.application_number.value = `89${Math.floor(100000 + Math.random() * 899999)}`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeCustomModal() {
+        const modal = document.getElementById('custom-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // ================= 文书导出 =================
+      function buildDeliveryMarkdown(d) {
+        const del = d.delivery || {};
+        const td = del.announcement || d.trademark_data || {};
+        const lines = [
+          `# ${del.title || '商标监测交付文书'}`, '',
+          `- **案卷编号**：${del.case_id || d.thread_id}（第 ${del.approval_round || 1} 轮签认）`,
+          `- **目标商标**：${td.name || '-'}（申请号：${td.application_number || '-'}，第 ${td.nice_class || '-'} 类）`,
+          `- **签认法务**：${del.reviewer || '-'}`,
+          `- **交付接收方**：${del.recipient || '-'}`,
+          `- **签认意见**：${del.reason || '-'}`,
+        ];
+        if (del.edits) lines.push(`- **法务修订**：${del.edits}`);
+        if (del.review_on) lines.push(`- **下次复查日期**：${del.review_on}`);
+        lines.push('', '> 内部法务交付文书，须经法务或代理机构最终审定后人工申报，系统不自动对外提交。', '');
+        if (del.grounds?.length) {
+          lines.push('## 一、支持异议的核心理由', '');
+          del.grounds.forEach((g, i) => {
+            const refs = (g.references || []).map((r) => `[${r.source_id} · ${r.locator}]`).join(' ');
+            lines.push(`${i + 1}. ${g.statement} ${refs}`);
+          });
+          lines.push('');
+        }
+        if (del.adverse_factors?.length) {
+          lines.push('## 二、不利因素与对手抗辩', '');
+          del.adverse_factors.forEach((f, i) => {
+            const refs = (f.references || []).map((r) => `[${r.source_id} · ${r.locator}]`).join(' ');
+            lines.push(`${i + 1}. ${f.statement} ${refs}`);
+          });
+          lines.push('');
+        }
+        if (del.evidence_gaps?.length) {
+          lines.push('## 三、证据缺口与补证清单', '');
+          del.evidence_gaps.forEach((g) => lines.push(`- [ ] ${g}`));
+          lines.push('');
+        }
+        if (del.evidence_directory?.length) {
+          lines.push('## 四、引证证据目录', '');
+          del.evidence_directory.forEach((r) => lines.push(`- \`${r.source_id}\` — ${r.locator}`));
+        }
+        return lines.join('\n');
+      }
+
+      async function copyDeliveryMarkdown(d) {
+        try {
+          await navigator.clipboard.writeText(buildDeliveryMarkdown(d));
+          toast('文书正文已复制到剪贴板', 'success');
+        } catch {
+          toast('复制失败，请使用导出按钮', 'error');
+        }
+      }
+
+      function exportDeliveryMarkdown(d) {
+        const blob = new Blob([buildDeliveryMarkdown(d)], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${d.announcement_name || 'trademark'}_${d.delivery?.kind || 'delivery'}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      // ================= 事件绑定 =================
+      document.getElementById('status-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-tab');
+        if (!btn) return;
+        appState.filterStatus = btn.dataset.status;
+        document.querySelectorAll('.status-tab').forEach((b) => {
+          const on = b === btn;
+          b.className = `status-tab px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${on ? 'bg-paper-50 text-ink-950 shadow-sm' : 'text-ink-700 hover:text-ink-950'}`;
+        });
+        renderTaskList();
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        appState.searchQuery = e.target.value;
+        renderTaskList();
+      });
+
+      document.getElementById('task-list').addEventListener('click', (e) => {
+        const card = e.target.closest('.task-item');
+        if (card) selectTask(card.dataset.threadId);
+      });
+
+      document.getElementById('case-body').addEventListener('click', (e) => {
+        const pill = e.target.closest('.evidence-pill');
+        if (pill && pill.dataset.sourceId) openEvidenceDrawer(pill.dataset.sourceId);
+      });
+
+      document.getElementById('btn-simulate').addEventListener('click', () => triggerSimulate());
+      document.getElementById('btn-refresh').addEventListener('click', () => refreshAll());
+      document.getElementById('btn-open-custom').addEventListener('click', openCustomModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeCustomModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeCustomModal);
+      document.getElementById('custom-modal-backdrop').addEventListener('click', closeCustomModal);
+      document.getElementById('btn-close-drawer').addEventListener('click', closeEvidenceDrawer);
+      document.getElementById('evidence-backdrop').addEventListener('click', closeEvidenceDrawer);
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = PRESETS[btn.dataset.preset]?.();
+          if (!data) return;
+          const form = document.getElementById('custom-form');
+          Object.entries(data).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+        });
+      });
+
+      document.getElementById('custom-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const trademarkData = {
+          name: (fd.get('name') || '').trim(),
+          application_number: (fd.get('application_number') || '').trim(),
+          nice_class: parseInt(fd.get('nice_class'), 10),
+        };
+        ['issue', 'published_on', 'procedure', 'applicant', 'goods_services'].forEach((k) => {
+          const val = (fd.get(k) || '').trim();
+          if (val) trademarkData[k] = val;
+        });
+        closeCustomModal();
+        await triggerSimulate({ trademark_data: trademarkData });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeEvidenceDrawer(); closeCustomModal(); }
+      });
+
+      loadAnnouncements();
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

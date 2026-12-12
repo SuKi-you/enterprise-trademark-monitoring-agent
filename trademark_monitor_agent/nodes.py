@@ -10,7 +10,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from hashlib import sha256
-from typing import Literal
+from typing import Literal, get_args
 from zoneinfo import ZoneInfo
 
 from langchain_core.exceptions import OutputParserException
@@ -21,22 +21,13 @@ from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
 
-from .contracts import AnalysisReport, TriageCategory, TriageResult
+from .contracts import AnalysisReport, TriageAssessment, TriageCategory, TriageFields, TriageResult
 from .deadline import DeadlinePolicy, compute_deadline
 from .mock_db import DAILY_ANNOUNCEMENTS
 from .pi_runtime import PiAnalysisError, analyze_with_pi
 from .prompts import build_deep_analysis_prompt, build_triage_prompt
 from .state import CaseWorkflowState, TrademarkAgentState
-from .tools import (
-    enterprise_search_case_evidence, enterprise_search_company_prior_rights,
-    get_daily_announcement, search_trademark_registry,
-)
-
-
-def _local_tools() -> dict[str, BaseTool]:
-    tools = (get_daily_announcement, search_trademark_registry,
-             enterprise_search_company_prior_rights, enterprise_search_case_evidence)
-    return {tool.name: tool for tool in tools}
+from .tools import create_local_tools
 
 
 def _beijing_now() -> datetime:
@@ -51,18 +42,25 @@ class NodeServices:
     triage_model: BaseChatModel | None = None
     triage_output_method: Literal["function_calling"] | None = None
     confidence_threshold: float | None = None
+    confidence_thresholds: Mapping[TriageCategory, float] | None = None
     pi_provider: str | None = None
     pi_model: str | None = None
     pi_max_iterations: int = 8
     faux_turns: Sequence[dict] | None = None
-    analysis_tools: Mapping[str, BaseTool] = field(default_factory=_local_tools)
+    analysis_tools: Mapping[str, BaseTool] | None = None
     deadline_policy: DeadlinePolicy | None = None
     now: Callable[[], datetime] = _beijing_now
     reviewer: str = ""  # 上游验证的当前操作者身份，不能由 resume 数据自报。
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.confidence_threshold is not None and not 0 <= self.confidence_threshold <= 1:
             raise ValueError("分类置信度门槛须在 0 至 1 之间")
+        if self.confidence_thresholds is not None:
+            for category, threshold in self.confidence_thresholds.items():
+                if category not in get_args(TriageCategory):
+                    raise ValueError(f"未知的初筛分类门槛 {category!r}")
+                if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 1:
+                    raise ValueError(f"{category} 的置信度门槛须在 0 至 1 之间")
 
 
 def echo(state: TrademarkAgentState) -> dict:
@@ -98,13 +96,29 @@ def _brand_hits(state: CaseWorkflowState) -> list[dict]:
     return hits
 
 
+def derive_triage_result(assessment: TriageAssessment) -> TriageFields:
+    """按标识近似程度、商品服务关系和材料歧义确定分流结果。"""
+    ambiguous = assessment.has_ambiguity_or_conflict
+    if assessment.mark_similarity == "full_pinyin_or_homophone":
+        return {"category": "deep_analysis", "confidence": 0.70 if ambiguous else 0.95}
+    if assessment.mark_similarity in ("single_char_coincidence", "unrelated"):
+        return {"category": "ignore", "confidence": 0.65 if ambiguous else 0.95}
+
+    if assessment.goods_relation in ("same_or_similar", "cross_class_related"):
+        return {"category": "deep_analysis", "confidence": 0.70 if ambiguous else 0.92}
+    if assessment.goods_relation == "cross_class_unrelated":
+        return {"category": "monitor", "confidence": 0.65 if ambiguous else 0.90}
+    return {"category": "deep_analysis", "confidence": 0.60}
+
+
 async def triage_announcement(state: CaseWorkflowState, runtime: Runtime[NodeServices]) -> CaseWorkflowState:
-    """品牌及类别同时命中时按规则深查，其余有语义判别器时使用一次结构化分类。"""
+    """品牌及类别同时命中时直接深查，其余按模型比对结果映射分类。"""
     ctx = runtime.context
     hits = _brand_hits(state)
     nice_class = state.get("trademark_data", {}).get("nice_class")
     if any(nice_class in brand.get("classes", []) for brand in hits):
-        return {"triage_result": {"category": "deep_analysis", "confidence": 1.0}}
+        result = TriageResult.model_validate({"category": "deep_analysis", "confidence": 1.0})
+        return {"triage_result": result.root}
     if ctx.triage_model is None:
         return {"triage_result": None}
     monitoring = state["case_context"].get("monitoring_context", {})
@@ -112,14 +126,28 @@ async def triage_announcement(state: CaseWorkflowState, runtime: Runtime[NodeSer
     messages = [SystemMessage(content=prompt.system), HumanMessage(content=prompt.user)]
     try:
         output_options = {"method": ctx.triage_output_method} if ctx.triage_output_method else {}
-        classifier = ctx.triage_model.with_structured_output(TriageResult, **output_options).with_retry(
-            retry_if_exception_type=(TimeoutError, ConnectionError), stop_after_attempt=2, wait_exponential_jitter=False,
+        structured_model = ctx.triage_model.with_structured_output(TriageAssessment, **output_options)
+        # 缺少工具调用时解析器可能返回 None；将校验纳入重试，才能重新请求模型。
+        classifier = (structured_model | TriageAssessment.model_validate).with_retry(
+            retry_if_exception_type=(TimeoutError, ConnectionError, ValidationError, OutputParserException),
+            stop_after_attempt=3,  # 首次请求加最多两次重试
+            wait_exponential_jitter=False,
         )
-        value = await classifier.ainvoke(messages)
-        result = TriageResult.model_validate(value)
-    except (ValidationError, OutputParserException, TimeoutError, ConnectionError):
+        assessment = await classifier.ainvoke(messages)
+        result = TriageResult.model_validate(derive_triage_result(assessment))
+    except (ValidationError, OutputParserException, TimeoutError, ConnectionError) as error:
+        # 工具解析异常可能携带整段模型输出，仅记录首行诊断。
+        detail = str(error).partition("\n")[0][:160]
+        print(f"初筛结构化解析失败: {type(error).__name__}: {detail}", flush=True)
         return {"triage_result": None}
     return {"triage_result": result.root}
+
+
+def _triage_threshold(ctx: NodeServices, category: TriageCategory) -> float | None:
+    """分类门槛缺项时交人工确认。旧配置只在未提供分类门槛时使用。"""
+    if ctx.confidence_thresholds is not None:
+        return ctx.confidence_thresholds.get(category)
+    return ctx.confidence_threshold
 
 
 def route_after_triage(
@@ -128,11 +156,13 @@ def route_after_triage(
     """分类和人工快审复用此条件边。人工改判优先于原始分类。"""
     category = state.get("manual_override")
     if category is None:
-        ctx = runtime.context
         result = state.get("triage_result")
-        if not result or ctx.confidence_threshold is None or result["confidence"] < ctx.confidence_threshold:
+        if not result:
             return "confirm_triage"
         category = result["category"]
+        threshold = _triage_threshold(runtime.context, category)
+        if threshold is None or result["confidence"] < threshold:
+            return "confirm_triage"
         if category == "ignore" and _brand_hits(state):
             return "confirm_triage"
     return "deep_analysis" if category == "deep_analysis" else "record_triage_disposition"
@@ -176,19 +206,50 @@ def calculate_deadline(state: TrademarkAgentState, runtime: Runtime[NodeServices
     return {"time_deadline_info": info}
 
 
+async def _local_announcement_source(
+    announcement: dict[str, JsonValue], search_tool: BaseTool,
+) -> tuple[str, str] | None:
+    """预取当前已入库公告，核对完整记录后使用工具返回的引用坐标。"""
+    number = str(announcement.get("application_number") or "").strip()
+    if not 1 <= len(number) <= 256:
+        return None
+    rows = await search_tool.ainvoke({"application_number": number})
+    citation_fields = {"source_id", "locator"}
+    target = {key: value for key, value in announcement.items() if key not in citation_fields}
+    matches = [
+        row for row in rows
+        if {key: value for key, value in row.items() if key not in citation_fields} == target
+    ]
+    if len(matches) != 1:
+        return None
+    return matches[0]["source_id"], matches[0]["locator"]
+
+
 async def deep_analysis(state: CaseWorkflowState, runtime: Runtime[NodeServices]) -> CaseWorkflowState:
     """调用隔离的 Pi 分析函数。主图只接收通过 AnalysisReport 校验的最终报告。"""
     ctx = runtime.context
     case = state["case_context"]
     if ctx.pi_provider and ctx.pi_model:
         try:
-            prompt = build_deep_analysis_prompt(
-                state,
-                search_context={**case.get("search_context", {}), "case_id": case["case_id"], "version": case["version"]},
-            )
+            search_context = {
+                **case.get("search_context", {}), "case_id": case["case_id"], "version": case["version"],
+            }
+            search_context.pop("target_announcement_source", None)
+            tools = ctx.analysis_tools
+            initial_sources = ()
+            if tools is None:
+                tools = create_local_tools(ctx.announcements)
+                source = await _local_announcement_source(
+                    state.get("trademark_data", {}), tools["get_daily_announcement"],
+                )
+                if source is not None:
+                    source_id, locator = source
+                    search_context["target_announcement_source"] = {"source_id": source_id, "locator": locator}
+                    initial_sources = (source,)
+            prompt = build_deep_analysis_prompt(state, search_context=search_context)
             raw = await analyze_with_pi(
                 system_prompt=prompt.system, user_prompt=prompt.user,
-                tools=ctx.analysis_tools, provider=ctx.pi_provider, model=ctx.pi_model,
+                tools=tools, provider=ctx.pi_provider, model=ctx.pi_model, initial_sources=initial_sources,
                 faux_turns=ctx.faux_turns, max_iterations=ctx.pi_max_iterations,
             )
             return {"analysis_report": AnalysisReport.model_validate(raw).root}

@@ -1,6 +1,6 @@
 """商标检索工具，包括已授权案卷的工具工厂和单独使用的离线假数据工具。"""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from copy import deepcopy
 from datetime import date
 from typing import Annotated, Self
@@ -132,27 +132,65 @@ class MockEvidenceArgs(ToolArguments):
     query: Query = Field(description="要在证据关键词或原文中查找的文字，例如“线下门店”。")
 
 
-def _find_mock_marks(rows: list[dict], name: str) -> list[dict]:
+class LocalAnnouncementArgs(ToolArguments):
+    name: Query | None = Field(default=None, description="完整商标名或名称片段。")
+    application_number: Identifier | None = Field(default=None, description="精确的申请号，保留前导零。")
+
+    @model_validator(mode="after")
+    def require_selector(self) -> Self:
+        if self.name is None and self.application_number is None:
+            raise ValueError("请提供商标名、申请号或两者")
+        return self
+
+
+def _find_mock_marks(rows: Sequence[dict], name: str) -> list[dict]:
     key = name.strip().casefold()
     return deepcopy([row for row in rows if key in row["name"].casefold()])
+
+
+def _find_local_announcements(
+    announcements: Sequence[dict], *, name: str | None = None, application_number: str | None = None,
+) -> list[dict]:
+    key = name.strip().casefold() if name is not None else None
+    matches = []
+    for row in announcements:
+        number = row.get("application_number")
+        mark = row.get("name")
+        if type(number) not in (str, int) or not isinstance(mark, str) or not mark.strip():
+            continue
+        number = str(number).strip()
+        if not number or (application_number is not None and application_number != number):
+            continue
+        if key is not None and key not in mark.casefold():
+            continue
+        issue = row.get("issue")
+        locator = f"初审公告记录（{issue}）" if issue else "初审公告记录"
+        matches.append({**row, "source_id": f"ANN-{number}", "locator": locator})
+    return deepcopy(matches)
 
 
 @tool(args_schema=MockNameArgs)
 def get_daily_announcement(name: str) -> list[dict]:
     """公有数据（本地模拟公告）。第 1、2 步按名称片段查本批入库公告，返回商标名、类别和申请号；无命中返回空列表。"""
-    return _find_mock_marks(DAILY_ANNOUNCEMENTS, name)
+    return _find_local_announcements(DAILY_ANNOUNCEMENTS, name=name)
 
 
 @tool(args_schema=MockNameArgs)
 def search_trademark_registry(name: str) -> list[dict]:
     """公有工具（本地模拟 MCP）。按名称片段检索历史商标，返回商标名、类别和注册状态；无命中返回空列表。"""
-    return _find_mock_marks(EXTERNAL_HISTORY, name)
+    matches = _find_mock_marks(EXTERNAL_HISTORY, name)
+    for row in matches:
+        row.update(source_id=f"REG-{row['name']}-{row['nice_class']}", locator="外部商标注册库记录")
+    return matches
 
 
 @tool(args_schema=MockNameArgs)
 def enterprise_search_company_prior_rights(name: str) -> list[dict]:
     """私有工具（本地模拟企业台账）。按名称片段查自有商标，返回类别及权利起止日期；包含已到期记录，无命中返回空列表。"""
-    return _find_mock_marks(INTERNAL_RIGHTS, name)
+    matches = _find_mock_marks(INTERNAL_RIGHTS, name)
+    for row in matches:
+        row.update(source_id=f"PRIOR-{row['name']}-{row['nice_class']}", locator="企业自有权利台账")
+    return matches
 
 
 @tool(args_schema=MockEvidenceArgs)
@@ -160,7 +198,23 @@ def enterprise_search_case_evidence(query: str) -> list[dict]:
     """私有工具（本地模拟案卷）。在证据关键词和原文中查找文字片段，返回文件 ID、关键词和原文摘录；无命中返回空列表。"""
     key = query.strip().casefold()
     hits = [
-        row for row in INTERNAL_EVIDENCE
+        {**row, "source_id": row["file_id"], "locator": "企业内部案卷摘录"}
+        for row in INTERNAL_EVIDENCE
         if key in row["excerpt"].casefold() or any(key in word.casefold() for word in row["keywords"])
     ]
     return deepcopy(hits)
+
+
+def create_local_tools(announcements: Sequence[dict] = DAILY_ANNOUNCEMENTS) -> dict[str, BaseTool]:
+    """为一轮分析绑定入库公告批次，并配上其余离线检索工具。"""
+
+    @tool("get_daily_announcement", args_schema=LocalAnnouncementArgs)
+    def search_announcements(name: str | None = None, application_number: str | None = None) -> list[dict]:
+        """公有数据（本轮入库公告）。按名称片段或精确申请号查询，可同时指定二者。
+        命中记录附有可引用的 source_id 和 locator，无命中返回空列表。
+        """
+        return _find_local_announcements(announcements, name=name, application_number=application_number)
+
+    tools = (search_announcements, search_trademark_registry,
+             enterprise_search_company_prior_rights, enterprise_search_case_evidence)
+    return {tool.name: tool for tool in tools}

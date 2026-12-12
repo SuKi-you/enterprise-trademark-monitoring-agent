@@ -4,14 +4,17 @@ import argparse
 import asyncio
 import json
 import os
+from collections.abc import Mapping
 from datetime import datetime, timedelta
 from pathlib import Path
+from types import MappingProxyType
 
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langgraph.types import Command
 from openai import OpenAIError
 
+from trademark_monitor_agent.contracts import TriageCategory
 from trademark_monitor_agent.deadline import CHINA_TIME
 from trademark_monitor_agent.graph import open_sqlite_graph
 from trademark_monitor_agent.mock_db import DAILY_ANNOUNCEMENTS
@@ -23,10 +26,18 @@ ENV_FILE = ROOT / ".env"
 CHECKPOINT_FILE = ROOT / ".trademark_agent" / "core.sqlite"
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL = "deepseek-flash"
+DEFAULT_TRIAGE_THRESHOLDS: Mapping[TriageCategory, float] = MappingProxyType(
+    {"ignore": 0.90, "monitor": 0.80, "deep_analysis": 0.55}
+)
 
 
-def build_services(*, reviewer: str = "", max_iterations: int = 8) -> NodeServices:
-    """读取项目密钥，并给 LangChain 和 Pi 选择同一个 DeepSeek 模型。"""
+def build_services(
+    *,
+    reviewer: str = "",
+    max_iterations: int = 8,
+    confidence_thresholds: Mapping[TriageCategory, float] | None = DEFAULT_TRIAGE_THRESHOLDS,
+) -> NodeServices:
+    """给 LangChain 和 Pi 配置同一模型。传入 None 可使用原有的统一初筛门槛。"""
     load_dotenv(ENV_FILE, override=False)
     key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not key:
@@ -39,14 +50,15 @@ def build_services(*, reviewer: str = "", max_iterations: int = 8) -> NodeServic
             base_url=DEEPSEEK_BASE_URL,
             api_key=key,
             use_responses_api=False,
-            # 筛选只需一个分类结果。API 使用标准工具调用及 DeepSeek 的 max_tokens。
+            # 初筛只需一次结构化比对。API 使用标准工具调用及 DeepSeek 的 max_tokens。
             disabled_params={"parallel_tool_calls": None},
-            extra_body={"thinking": {"type": "disabled"}, "max_tokens": 512},
-            timeout=30,
+            extra_body={"thinking": {"type": "enabled"}, "max_tokens": 8192},
+            timeout=60,
             max_retries=1,
         ),
         triage_output_method="function_calling",
         confidence_threshold=0.8,
+        confidence_thresholds=confidence_thresholds,
         pi_provider="deepseek",
         pi_model=DEEPSEEK_MODEL,
         pi_max_iterations=max_iterations,
